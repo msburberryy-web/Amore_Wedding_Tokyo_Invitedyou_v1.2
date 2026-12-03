@@ -148,17 +148,19 @@
   ],
   "showGallery": true,
   "gallery": [
-    "./photos/[event-folder]/gallery1.jpg",
-    "./photos/[event-folder]/gallery2.jpg",
-    "./photos/[event-folder]/gallery3.jpg",
-    "./photos/[event-folder]/gallery4.jpg",
-    "./photos/[event-folder]/gallery5.jpg"
+    "./photos/chit_cho/gallery1.jpg",
+    "./photos/chit_cho/gallery2.jpg",
+    "./photos/chit_cho/gallery3.jpg",
+    "./photos/chit_cho/gallery4.jpg",
+    "./photos/chit_cho/gallery5.jpg",
+    "./photos/chit_cho/gallery6.jpg",
+    "./photos/chit_cho/gallery7.jpg"
   ],
   "musicUrl": "",
   "images": {
-    "hero": "./photos/[event-folder]/cover.jpg",
-    "groom": "./photos/[event-folder]/groom.jpg",
-    "bride": "./photos/[event-folder]/bride.jpg"
+    "hero": "./photos/chit_cho/cover.jpg",
+    "groom": "./photos/chit_cho/groom.jpg",
+    "bride": "./photos/chit_cho/bride.jpg"
   },
   "theme": {
     "primary": "#C5A059",
