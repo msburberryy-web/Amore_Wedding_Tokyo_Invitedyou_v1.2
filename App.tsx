@@ -695,7 +695,7 @@ const App: React.FC = () => {
                 have a pageBackground, skip painting a second copy here — the single fixed backdrop
                 above already shows through, keeping it one continuous image with no seam. */}
             {(data.images?.hero || !pageBgImage) && (
-              <div className={`absolute inset-0 z-0 bg-cover bg-center ${isChitCho ? "scale-[1.2]" : ""}`} style={{ backgroundImage: `url(${cacheBustedAsset(data.images?.hero || DEFAULT_DATA.images.hero)})` }} />
+              <div className={`absolute inset-0 z-0 bg-cover ${isChitCho ? "scale-[1.2]" : "bg-center"}`} style={{ backgroundImage: `url(${cacheBustedAsset(data.images?.hero || DEFAULT_DATA.images.hero)})`, backgroundPosition: isChitCho ? "center 40%" : "center" }} />
             )}
             <div className="absolute inset-0 bg-black/10 z-0" />
             
@@ -785,10 +785,10 @@ const App: React.FC = () => {
 
              {/* Profile Section - Refined for Piary Look (Cleaner, no rotation on mobile) */}
              <section className={`py-20 px-6 overflow-hidden ${pageBgImage ? '' : 'bg-[#faf9f6]'}`}>
-                <div className="flex flex-col md:flex-row justify-center items-center gap-12 md:gap-24 relative max-w-5xl mx-auto">
+                <div className={`flex flex-col md:flex-row justify-center items-center gap-12 md:gap-24 relative ${isChitCho ? "max-w-6xl" : "max-w-5xl"} mx-auto`}>
                     
                     {/* Groom */}
-                    <div className={`relative group text-center w-full ${isChitCho ? "max-w-sm" : "max-w-xs"}`}>
+                    <div className={`relative group text-center w-full ${isChitCho ? "max-w-[31.2rem]" : "max-w-xs"}`}>
                         <div className={`aspect-[3/4] overflow-hidden relative shadow-md p-2 ${pageBgImage ? 'bg-wedding-gold' : 'bg-wedding-border'}`}>
                              <div className="w-full h-full overflow-hidden relative bg-gray-100">
                                 <img src={cacheBustedAsset(data.images.groom)} className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 opacity-95 group-hover:opacity-100 cursor-pointer" onError={handleImageError} onClick={() => setLightboxImage(cacheBustedAsset(data.images.groom))} />
@@ -806,7 +806,7 @@ const App: React.FC = () => {
                     <div className="hidden md:block font-script text-5xl text-wedding-gold/20">&</div>
 
                     {/* Bride */}
-                    <div className={`relative group text-center w-full ${isChitCho ? "max-w-sm" : "max-w-xs"}`}>
+                    <div className={`relative group text-center w-full ${isChitCho ? "max-w-[31.2rem]" : "max-w-xs"}`}>
                         <div className={`aspect-[3/4] overflow-hidden relative shadow-md p-2 ${pageBgImage ? 'bg-wedding-gold' : 'bg-wedding-border'}`}>
                              <div className="w-full h-full overflow-hidden relative bg-gray-100">
                                 <img src={cacheBustedAsset(data.images.bride)} className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 opacity-95 group-hover:opacity-100 cursor-pointer" onError={handleImageError} onClick={() => setLightboxImage(cacheBustedAsset(data.images.bride))} />
