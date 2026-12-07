@@ -699,7 +699,7 @@ const App: React.FC = () => {
             )}
             <div className="absolute inset-0 bg-black/10 z-0" />
             
-            <div className={`relative z-10 text-white p-6 w-full max-w-6xl mx-auto h-full flex flex-col justify-center items-center transition-opacity duration-1000 ${contentAnimationClass}`}>
+            <div className={`relative z-10 text-white p-6 w-full max-w-6xl mx-auto h-full flex flex-col justify-center items-center transition-opacity duration-1000 ${contentAnimationClass} ${isChitCho ? "-translate-y-8" : ""}`}>
                 <div className={`flex flex-col items-center relative z-10 w-full px-4 ${pageBgImage ? 'mt-[2cm] md:mt-[4cm]' : ''}`}>
                     <p
                         className={pageBgImage
