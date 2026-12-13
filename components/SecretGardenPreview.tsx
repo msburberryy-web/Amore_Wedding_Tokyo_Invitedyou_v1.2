@@ -166,7 +166,6 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
                 <img src={src} onError={e=>{(e.currentTarget as HTMLImageElement).src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1200';}} className="sg-photo" alt={`Wedding gallery photo ${i+1}`}/>
                 <span className="absolute bottom-2 right-2 rounded-full bg-white/85 p-2 opacity-0 group-hover:opacity-100 transition-opacity"><Camera size={15}/></span>
               </button>)}
-            </div>)}
             </div>
           </section>
 
