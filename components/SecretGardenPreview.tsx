@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Camera, CalendarDays, ChevronDown, Clock3, Heart, Leaf, MapPin, Menu, X } from 'lucide-react';
 import { DEFAULT_DATA, Language, WeddingData } from '../types';
-import { validateWeddingData } from '../wedding-schema';
 import LanguageSwitch from './LanguageSwitch';
+import RsvpForm from './RsvpForm';
 
 const PALETTES = {
   sage: { name: 'Sage', primary: '#858A62', ink: '#34372A', paper: '#F7F1E5', card: '#FFFCF5', line: '#D9D0B9', flower: '#F4E9D8' },
@@ -31,19 +31,8 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
   })[lang], [lang]);
 
   useEffect(() => {
-    Promise.all([
-      fetch('./preview-wedding.json').then(r => { if (!r.ok) throw new Error('Shared preview data unavailable'); return r.json(); }),
-      fetch('./designs/secret_garden.json').then(r => { if (!r.ok) throw new Error('Design configuration unavailable'); return r.json(); })
-    ]).then(([weddingData, designConfig]) => {
-      setData(validateWeddingData({
-        ...DEFAULT_DATA, ...weddingData, ...designConfig,
-        location: { ...DEFAULT_DATA.location, ...(weddingData.location || {}) },
-        images: { ...DEFAULT_DATA.images, ...(weddingData.images || {}) },
-        theme: { ...DEFAULT_DATA.theme, ...(designConfig.theme || {}) },
-        fonts: { ...DEFAULT_DATA.fonts, ...(designConfig.fonts || {}) },
-        visuals: { ...DEFAULT_DATA.visuals, ...(designConfig.visuals || {}) },
-        googleFormUrl: '', googleScriptUrl: '', musicUrl: ''
-      }));
+    fetch('./templates/secret_garden.json').then(r => { if (!r.ok) throw new Error('Template unavailable'); return r.json(); }).then((v) => {
+      setData({ ...DEFAULT_DATA, ...v, location: { ...DEFAULT_DATA.location, ...(v.location || {}) }, images: { ...DEFAULT_DATA.images, ...(v.images || {}) }, theme: { ...DEFAULT_DATA.theme, ...(v.theme || {}) }, fonts: { ...DEFAULT_DATA.fonts, ...(v.fonts || {}) } });
     }).catch(() => setData(DEFAULT_DATA));
   }, []);
 
@@ -152,7 +141,6 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
             </div>
           </section>
 
-          {data.showSchedule && (
           <section id="schedule" className="sg-card sg-botanical sg-animate p-8 md:p-16">
             <div className="text-center mb-10"><p className="sg-kicker mb-4">A day to remember</p><h2 className="sg-heading">{t.schedule}</h2></div>
             <div className="max-w-2xl mx-auto relative">
@@ -163,8 +151,6 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
               </div>)}
             </div>
           </section>
-
-          )}
 
           <section id="venue" className="grid md:grid-cols-2 sg-card sg-animate overflow-hidden">
             <div className="p-8 md:p-14 text-center flex flex-col justify-center order-2 md:order-1">
@@ -181,7 +167,6 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
             </div>
           </section>
 
-          {data.showGallery && (
           <section id="gallery" className="sg-card sg-animate p-7 md:p-12">
             <div className="text-center mb-8"><p className="sg-kicker mb-3">Little moments, forever</p><h2 className="sg-heading">{t.gallery}</h2></div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 items-center">
@@ -192,15 +177,13 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
             </div>
           </section>
 
-          )}
-
           <section id="rsvp" className="sg-card sg-botanical sg-animate overflow-hidden">
             <div className="p-8 md:p-14 text-center">
               <p className="sg-kicker mb-4">Kindly reply</p><h2 className="sg-heading mb-5">{t.rsvp}</h2>
               <p className="max-w-md mx-auto text-lg">{t.reply}</p>
             </div>
             <div className="bg-white/70 border-t" style={{borderColor:palette.line}}>
-              <div className="px-6 pb-10 text-center"><span className="inline-flex items-center rounded-full border px-4 py-2 text-xs tracking-[0.18em] uppercase" style={{borderColor:palette.line,color:palette.ink}}>Preview only · RSVP is disabled</span><p className="mt-3 text-sm opacity-70">The live RSVP form will appear when this invitation is published.</p></div>
+              <RsvpForm language={lang} googleScriptUrl="" faq={data.faq} weddingData={data} onBack={() => jump('welcome')} />
             </div>
           </section>
 
