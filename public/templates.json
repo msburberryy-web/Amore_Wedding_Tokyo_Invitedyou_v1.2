@@ -11,7 +11,7 @@
       "ja": "ブラック、アイボリー、シャンパンゴールドで仕上げた、現代的で洗練されたラグジュアリーデザイン。",
       "my": "Black၊ ivory နှင့် champagne gold တို့ဖြင့် ဖန်တီးထားသော ခေတ်မီ luxury ဒီဇိုင်း။"
     },
-    "previewImage": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=85&w=1200",
+    "previewImage": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=88&w=1600",
     "seedFile": "templates/modern_noir.json"
   },
   {
@@ -22,26 +22,56 @@
       "my": "The Garden Edit"
     },
     "description": {
-      "en": "A romantic garden-inspired invitation in warm ivory, muted sage and soft blush, with an elegant editorial feel.",
-      "ja": "温かみのあるアイボリー、セージグリーン、柔らかなブラッシュカラーを使った、ガーデン風のロマンティックな招待状です。",
-      "my": "Warm ivory၊ muted sage နှင့် soft blush အရောင်များကို အသုံးပြုထားသော ဥယျာဉ်ဆန်သည့် romantic ဖိတ်စာဒီဇိုင်း။"
+      "en": "A romantic garden-inspired invitation in warm ivory, muted sage and soft blush.",
+      "ja": "温かみのあるアイボリー、セージグリーン、柔らかなブラッシュカラーのロマンティックな招待状。",
+      "my": "Warm ivory၊ muted sage နှင့် soft blush တို့ဖြင့် ဖန်တီးထားသော romantic garden ဒီဇိုင်း။"
     },
-    "previewImage": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=85&w=1200",
+    "previewImage": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=88&w=1600",
     "seedFile": "templates/garden_edit.json"
   },
   {
-    "id": "starry_night",
+    "id": "coastal_pearl",
     "name": {
-      "en": "Starry Memories",
-      "ja": "星降る思い出",
-      "my": "ကြယ်စုံည"
+      "en": "Coastal Pearl",
+      "ja": "コースタル・パール",
+      "my": "Coastal Pearl"
     },
     "description": {
-      "en": "A Van Gogh-inspired deep midnight-blue and antique-gold invitation, romantic and cinematic.",
-      "ja": "ゴッホの星月夜に着想を得た、深いミッドナイトブルーとアンティークゴールドのロマンティックなデザイン。",
-      "my": "Van Gogh ၏ Starry Night မှ စိတ်ကူးယူထားသော midnight blue နှင့် antique gold ဒီဇိုင်း။"
+      "en": "Airy pearl whites, misty blue and soft sand for a fresh seaside celebration.",
+      "ja": "パールホワイト、ミストブルー、サンドカラーで爽やかな海辺の祝宴を演出。",
+      "my": "Pearl white၊ misty blue နှင့် sand tone တို့ဖြင့် ပေါ့ပါးလန်းဆန်းသော ဒီဇိုင်း။"
     },
-    "previewImage": "./photos/khant_aye/page-bg-terrace.jpg",
-    "seedFile": "templates/starry_night.json"
+    "previewImage": "https://images.unsplash.com/photo-1519225421980-888cb6c1b1c0?auto=format&fit=crop&q=88&w=1600",
+    "seedFile": "templates/coastal_pearl.json"
+  },
+  {
+    "id": "heritage_romance",
+    "name": {
+      "en": "Heritage Romance",
+      "ja": "ヘリテージ・ロマンス",
+      "my": "Heritage Romance"
+    },
+    "description": {
+      "en": "A timeless editorial look pairing warm ivory with oxblood and antique brass.",
+      "ja": "温かみのあるアイボリーに深いワインレッドとアンティークブラスを合わせた、時代を超えるデザイン。",
+      "my": "Warm ivory၊ oxblood red နှင့် antique brass တို့၏ timeless classic ဒီဇိုင်း။"
+    },
+    "previewImage": "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&q=88&w=1600",
+    "seedFile": "templates/heritage_romance.json"
+  },
+  {
+    "id": "minimalist_muse",
+    "name": {
+      "en": "Minimalist Muse",
+      "ja": "ミニマリスト・ミューズ",
+      "my": "Minimalist Muse"
+    },
+    "description": {
+      "en": "Understated modern elegance with warm white, stone and soft taupe.",
+      "ja": "ウォームホワイト、ストーン、柔らかなトープでまとめた控えめでモダンなエレガンス。",
+      "my": "Warm white၊ stone နှင့် soft taupe တို့ဖြင့် သန့်ရှင်းရိုးရှင်းသော modern ဒီဇိုင်း။"
+    },
+    "previewImage": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=88&w=1600",
+    "seedFile": "templates/minimalist_muse.json"
   }
 ]
