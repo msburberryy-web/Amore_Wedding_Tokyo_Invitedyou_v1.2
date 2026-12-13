@@ -1,0 +1,195 @@
+{
+  "groomName": {
+    "en": "Groom",
+    "ja": "新郎",
+    "my": "သတို့သား"
+  },
+  "brideName": {
+    "en": "Bride",
+    "ja": "新婦",
+    "my": "သတို့သမီး"
+  },
+  "date": "2027-12-31T14:00:00+09:00",
+  "showCountdown": true,
+  "start_time": "14:00",
+  "end_time": "20:00",
+  "rsvpDeadline": "2027-12-01",
+  "location": {
+    "name": {
+      "en": "Wedding Venue",
+      "ja": "結婚式場",
+      "my": "မင်္ဂလာခန်းမ"
+    },
+    "address": {
+      "en": "Venue address will be added here",
+      "ja": "会場住所を入力してください",
+      "my": "ခန်းမလိပ်စာ ဖြည့်သွင်းရန်"
+    },
+    "mapUrl": ""
+  },
+  "message": {
+    "en": "With joyful hearts, we invite you to join us as we celebrate the beginning of our life together.",
+    "ja": "私たちの新しい人生の始まりを、皆様とご一緒にお祝いできましたら幸いです。",
+    "my": "ကျွန်ုပ်တို့၏ ဘဝသစ်အစပြုရာ မင်္ဂလာနေ့လေးတွင် အတူတကွ ပါဝင်ဆင်နွှဲပေးကြပါရန် ဖိတ်ကြားအပ်ပါသည်။"
+  },
+  "familyIntro": {
+    "show": false,
+    "text": {
+      "en": "",
+      "ja": "",
+      "my": ""
+    }
+  },
+  "googleFormUrl": "",
+  "googleScriptUrl": "",
+  "showSchedule": true,
+  "schedule": [
+    {
+      "time": "13:30",
+      "title": {
+        "en": "Guest Arrival",
+        "ja": "受付開始",
+        "my": "ဧည့်သည်များ ကြိုဆိုခြင်း"
+      },
+      "icon": "reception"
+    },
+    {
+      "time": "14:30",
+      "title": {
+        "en": "Wedding Ceremony",
+        "ja": "挙式",
+        "my": "မင်္ဂလာအခမ်းအနား"
+      },
+      "icon": "ceremony"
+    },
+    {
+      "time": "15:15",
+      "title": {
+        "en": "Celebration & Reception",
+        "ja": "披露宴",
+        "my": "မင်္ဂလာဧည့်ခံပွဲ"
+      },
+      "icon": "party"
+    },
+    {
+      "time": "17:30",
+      "title": {
+        "en": "Thank You & Farewell",
+        "ja": "お見送り",
+        "my": "နှုတ်ဆက်ခြင်း"
+      },
+      "icon": "end"
+    }
+  ],
+  "faq": [
+    {
+      "question": {
+        "en": "What should I wear?",
+        "ja": "服装の指定はありますか？",
+        "my": "ဘာဝတ်ဆင်ရမလဲ?"
+      },
+      "answer": {
+        "en": "Please follow the dress code shown in this invitation. We would love to see you in the garden-inspired palette.",
+        "ja": "招待状に記載のドレスコードをご参考ください。",
+        "my": "ဖိတ်စာတွင် ဖော်ပြထားသော ဝတ်စားဆင်ယင်မှု အရောင်များကို လိုက်နာပေးပါရန် မေတ္တာရပ်ခံပါသည်။"
+      },
+      "icon": "shirt"
+    },
+    {
+      "question": {
+        "en": "Can I bring a plus one?",
+        "ja": "同伴者を連れて行ってもいいですか？",
+        "my": "အဖော်တစ်ဦး ခေါ်လာလို့ရပါသလား?"
+      },
+      "answer": {
+        "en": "Please check the number of guests on your invitation and include all attendees in your RSVP.",
+        "ja": "招待状に記載されたご招待人数をご確認のうえ、RSVPにご入力ください。",
+        "my": "ဖိတ်စာတွင် ဖော်ပြထားသော ဧည့်သည်အရေအတွက်အတိုင်း RSVP တွင် ဖြည့်စွက်ပေးပါ။"
+      },
+      "icon": "users"
+    },
+    {
+      "question": {
+        "en": "Is parking available?",
+        "ja": "駐車場はありますか？",
+        "my": "ကားပါကင် ရှိပါသလား?"
+      },
+      "answer": {
+        "en": "Please refer to the venue information and map for parking details.",
+        "ja": "駐車場については会場案内をご確認ください。",
+        "my": "ကားပါကင်အချက်အလက်အတွက် ခန်းမလိပ်စာနှင့် မြေပုံကို ကြည့်ရှုပေးပါ။"
+      },
+      "icon": "map"
+    },
+    {
+      "question": {
+        "en": "When should I RSVP?",
+        "ja": "いつまでに返信すればよいですか？",
+        "my": "ဘယ်နေ့ နောက်ဆုံးထား၍ အကြောင်းပြန်ရမလဲ?"
+      },
+      "answer": {
+        "en": "Please reply by the RSVP deadline shown above.",
+        "ja": "上記の返信期限までにご回答をお願いいたします。",
+        "my": "အထက်တွင် ဖော်ပြထားသော နောက်ဆုံးရက်မတိုင်မီ အကြောင်းပြန်ပေးပါရန် မေတ္တာရပ်ခံပါသည်။"
+      },
+      "icon": "calendar"
+    },
+    {
+      "question": {
+        "en": "I have a dietary restriction.",
+        "ja": "食事制限・アレルギーがあります。",
+        "my": "အစားအသောက်နှင့် မတည့်မှု ရှိပါက?"
+      },
+      "answer": {
+        "en": "Please let us know in the RSVP form so we can inform the venue.",
+        "ja": "会場へ共有いたしますので、RSVPフォームにご記入ください。",
+        "my": "ခန်းမသို့ ကြိုတင်အကြောင်းကြားနိုင်ရန် RSVP တွင် ဖော်ပြပေးပါ။"
+      },
+      "icon": "utensils"
+    }
+  ],
+  "dressCode": {
+    "show": true,
+    "colors": [
+      "#171717",
+      "#F7F3EA",
+      "#C5A66A",
+      "#8B8178"
+    ],
+    "note": {
+      "en": "Black-tie elegance in black, ivory and champagne tones.",
+      "ja": "ブラック、アイボリー、シャンパンカラーのエレガントな装いで。",
+      "my": "Black၊ ivory နှင့် champagne အရောင်များဖြင့် elegant ဝတ်ဆင်ပါ။"
+    }
+  },
+  "showGallery": true,
+  "gallery": [
+    "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=85&w=900",
+    "https://images.unsplash.com/photo-1511285560982-1351cdeb9821?auto=format&fit=crop&q=85&w=900",
+    "https://images.unsplash.com/photo-1520854221256-17451cc330e7?auto=format&fit=crop&q=85&w=900",
+    "https://images.unsplash.com/photo-1522673607200-1645062cd495?auto=format&fit=crop&q=85&w=900"
+  ],
+  "musicUrl": "",
+  "images": {
+    "hero": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=85&w=1800",
+    "groom": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=85&w=800",
+    "bride": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=85&w=800",
+    "pageBackground": ""
+  },
+  "theme": {
+    "primary": "#C5A66A",
+    "text": "#242424",
+    "backgroundTint": "#171717",
+    "cardBackground": "#F7F3EA",
+    "border": "#C5A66A"
+  },
+  "fonts": {
+    "en": "\"Cormorant Garamond\"",
+    "ja": "\"Shippori Mincho\"",
+    "my": "\"Noto Serif Myanmar\""
+  },
+  "visuals": {
+    "enableAnimations": true,
+    "enableEnvelope": true
+  }
+}
