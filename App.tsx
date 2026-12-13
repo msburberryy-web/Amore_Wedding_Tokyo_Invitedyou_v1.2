@@ -169,6 +169,8 @@ const App: React.FC = () => {
   }
 
   const [data, setData] = useState<WeddingData>(DEFAULT_DATA);
+  const [gardenColorMenuOpen, setGardenColorMenuOpen] = useState(false);
+  const [gardenPalette, setGardenPalette] = useState('sage');
   // Tracks whether the couple's real JSON (or a fallback) has actually loaded — the envelope reads
   // this to avoid flashing the WRONG envelope style at first paint. data starts as DEFAULT_DATA
   // (no pageBackground), so a couple whose real data sets pageBackground briefly rendered the
@@ -562,7 +564,15 @@ const App: React.FC = () => {
   // Optional separate heading font — falls back to the body font (activeFont) when a couple
   // hasn't set titleFonts, so every existing couple renders identically to before.
   const activeTitleFont = data.titleFonts?.[lang] || activeFont;
-  const theme = data.theme || DEFAULT_DATA.theme;
+
+  const gardenPalettes = {
+    sage: { label: 'Sage', primary: '#899783', text: '#465747', backgroundTint: '#F7F4EC', cardBackground: '#FFFDF8', border: '#D8B9AD' },
+    blush: { label: 'Blush', primary: '#B97878', text: '#654B4B', backgroundTint: '#FBF1EF', cardBackground: '#FFFCFA', border: '#E8C9C4' },
+    blue: { label: 'Blue', primary: '#7896A8', text: '#405766', backgroundTint: '#F0F5F7', cardBackground: '#FCFEFF', border: '#C9D9E0' },
+    lavender: { label: 'Lavender', primary: '#9385A8', text: '#554B65', backgroundTint: '#F5F1F8', cardBackground: '#FFFDFF', border: '#DCD2E8' }
+  };
+  const isGardenPreview = _isPreviewMode && _previewTemplate === 'garden_edit';
+  const theme = isGardenPreview ? gardenPalettes[gardenPalette as keyof typeof gardenPalettes] : (data.theme || DEFAULT_DATA.theme);
   const pageBgImage = data.images?.pageBackground ? cacheBustedAsset(data.images.pageBackground) : '';
   // Client-specific image framing: give Chit Phyo Maung & Cho The Su larger, closer portraits.
   const isChitCho = data.groomName?.en === 'Chit Phyo Maung' && data.brideName?.en === 'Cho The Su';
@@ -708,7 +718,24 @@ const App: React.FC = () => {
         </Suspense>
       )}
 
+      
       {_isPreviewMode && <a href="?mode=catalog" className="fixed top-3 left-3 z-[300] rounded-full bg-white/95 px-4 py-2 text-xs font-semibold text-[#465747] shadow-lg">← Back to design catalog · Preview only</a>}
+      {isGardenPreview && (
+        <div className="fixed top-3 right-3 z-[310]">
+          <button type="button" onClick={() => setGardenColorMenuOpen(open => !open)} aria-expanded={gardenColorMenuOpen} className="rounded-full border border-white/80 bg-white/95 px-3 py-2 text-[11px] font-semibold tracking-wide text-[#465747] shadow-lg backdrop-blur">
+            <span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full align-middle" style={{ backgroundColor: gardenPalettes[gardenPalette as keyof typeof gardenPalettes].primary }} />Colors ▾
+          </button>
+          {gardenColorMenuOpen && (
+            <div className="mt-2 flex flex-col gap-1 rounded-2xl border border-[#E8E1D6] bg-white/95 p-2 shadow-xl backdrop-blur">
+              {Object.entries(gardenPalettes).map(([key, palette]) => (
+                <button key={key} type="button" onClick={() => { setGardenPalette(key); setGardenColorMenuOpen(false); }} className={`flex items-center gap-2 rounded-xl px-3 py-2 text-left text-xs transition-colors ${gardenPalette === key ? 'bg-[#F4F0E8] font-semibold text-[#465747]' : 'text-gray-600 hover:bg-gray-50'}`}>
+                  <span className="h-4 w-4 rounded-full border border-black/10" style={{ backgroundColor: palette.primary }} />{palette.label}{gardenPalette === key && <span className="ml-auto">✓</span>}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
 
       {view === 'rsvp' && !isRsvpClosed && !_isPreviewMode ? (
         <RsvpForm language={lang} googleScriptUrl={data.googleScriptUrl} faq={processedFaq} weddingData={data} onBack={() => setView('invitation')} />
