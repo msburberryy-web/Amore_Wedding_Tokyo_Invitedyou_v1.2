@@ -31,6 +31,35 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
     }).catch(() => setData(DEFAULT_DATA));
   }, []);
 
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (lightboxIndex === null) return;
+      if (event.key === 'Escape') setLightboxIndex(null);
+      if (event.key === 'ArrowRight') setLightboxIndex(i => i === null ? null : (i + 1) % gallery.length);
+      if (event.key === 'ArrowLeft') setLightboxIndex(i => i === null ? null : (i - 1 + gallery.length) % gallery.length);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightboxIndex, gallery.length]);
+
+  useEffect(() => {
+    const nodes = document.querySelectorAll('.sg-animate');
+    if (!('IntersectionObserver' in window)) {
+      nodes.forEach(node => node.classList.add('sg-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('sg-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    nodes.forEach(node => observer.observe(node));
+    return () => observer.disconnect();
+  }, [opened, showRsvp]);
+
   const date = new Date(data.date);
   const formattedDate = isNaN(date.getTime()) ? 'OCT 16, 2026' : date.toLocaleDateString(lang === 'ja' ? 'ja-JP' : lang === 'my' ? 'en-GB' : 'en-US', { year:'numeric', month:'short', day:'2-digit' }).toUpperCase();
   const hero = data.images.hero || 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=90&w=1800';
@@ -50,7 +79,7 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
         .sg-kicker{font:500 9px/1.4 'DM Sans',sans-serif;letter-spacing:.24em;text-transform:uppercase}
         .sg-heading{font-size:clamp(2.1rem,5vw,4rem);font-weight:400;font-style:italic;line-height:1}
         .sg-botanical{background-image:radial-gradient(ellipse at 0 0,rgba(131,143,91,.15),transparent 35%),radial-gradient(ellipse at 100% 100%,rgba(202,170,135,.14),transparent 34%)}
-        .sg-photo{object-fit:cover;width:100%;height:100%;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1)}\n        .sg-photo-frame{overflow:hidden;background:linear-gradient(135deg,#e8e0d0,#f9f4e9)}\n        .sg-photo-frame:hover .sg-photo{transform:scale(1.045)}\n        .sg-envelope{position:relative;isolation:isolate;background:linear-gradient(145deg,#fffdf7,#e9dfc9);box-shadow:0 24px 70px rgba(61,52,34,.22);border:1px solid #d9c9a8;border-radius:5px}\n        .sg-envelope:before{content:'';position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.6%,#dfd2b8 50%,transparent 50.5%),linear-gradient(215deg,transparent 49.6%,#e6d9c1 50%,transparent 50.5%);z-index:1;pointer-events:none}\n        .sg-envelope:after{content:'';position:absolute;left:0;right:0;bottom:0;height:68%;background:linear-gradient(145deg,transparent 49.5%,#f4ecdc 50%,#e6dac3 100%);clip-path:polygon(0 100%,50% 0,100% 100%);z-index:2;pointer-events:none}\n        .sg-envelope-flap{position:absolute;inset:0 0 auto;height:56%;background:linear-gradient(180deg,#eee4d1,#e4d7bd);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .85s cubic-bezier(.2,.8,.2,1);z-index:3}\n        .sg-reveal{animation:sg-rise .9s cubic-bezier(.2,.7,.2,1) both}\n        @keyframes sg-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+        .sg-photo{object-fit:cover;width:100%;height:100%;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1)}\n        .sg-photo-frame{overflow:hidden;background:linear-gradient(135deg,#e8e0d0,#f9f4e9)}\n        .sg-photo-frame:hover .sg-photo{transform:scale(1.045)}\n        .sg-envelope{position:relative;isolation:isolate;background:linear-gradient(145deg,#fffdf7,#e9dfc9);box-shadow:0 24px 70px rgba(61,52,34,.22);border:1px solid #d9c9a8;border-radius:5px}\n        .sg-envelope:before{content:'';position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.6%,#dfd2b8 50%,transparent 50.5%),linear-gradient(215deg,transparent 49.6%,#e6d9c1 50%,transparent 50.5%);z-index:1;pointer-events:none}\n        .sg-envelope:after{content:'';position:absolute;left:0;right:0;bottom:0;height:68%;background:linear-gradient(145deg,transparent 49.5%,#f4ecdc 50%,#e6dac3 100%);clip-path:polygon(0 100%,50% 0,100% 100%);z-index:2;pointer-events:none}\n        .sg-envelope-flap{position:absolute;inset:0 0 auto;height:56%;background:linear-gradient(180deg,#eee4d1,#e4d7bd);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .85s cubic-bezier(.2,.8,.2,1);z-index:3}\n        .sg-reveal{animation:sg-rise .9s cubic-bezier(.2,.7,.2,1) both}\n        @keyframes sg-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}\n        .sg-animate{opacity:0;transform:translateY(28px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}\n        .sg-animate.sg-visible{opacity:1;transform:translateY(0)}\n        @media(prefers-reduced-motion:reduce){.sg-animate{opacity:1;transform:none;transition:none}.sg-photo{transition:none}}
         .sg-button{border:1px solid var(--sg-primary);border-radius:999px;padding:11px 24px;font:500 10px 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase}
         @media(min-width:900px){.sg-content{max-width:1180px;margin:auto;padding-left:36px;padding-right:36px}}
       `}</style>
@@ -94,7 +123,7 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
         </header>
 
         <main className="sg-content px-4 py-12 md:py-20 space-y-8 md:space-y-12">
-          <section id="welcome" className="sg-card sg-botanical text-center relative p-10 md:p-20 overflow-hidden">
+          <section id="welcome" className="sg-card sg-botanical sg-animate text-center relative p-10 md:p-20 overflow-hidden">
             <div className="absolute top-0 left-0 w-32 h-32 opacity-60" style={{background:'url(https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=500&q=80) center/cover',maskImage:'linear-gradient(135deg,#000,transparent)'}}/>
             <h2 className="sg-heading mb-7">{t.welcome}</h2>
             <p className="max-w-md mx-auto text-lg leading-relaxed">{data.message[lang]}</p>
@@ -102,7 +131,7 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
             <p className="text-sm italic">{t.thank}</p>
           </section>
 
-          <section id="story" className="grid md:grid-cols-2 sg-card overflow-hidden">
+          <section id="story" className="grid md:grid-cols-2 sg-card sg-animate overflow-hidden">
             <div className="min-h-[300px] md:min-h-[520px]"><img src={storyImage} onError={e=>{(e.currentTarget as HTMLImageElement).src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1200';}} className="sg-photo" alt="Couple in a garden"/></div>
             <div className="sg-botanical p-8 md:p-16 flex flex-col justify-center text-center">
               <p className="sg-kicker mb-5">A story in bloom</p><h2 className="sg-heading mb-7">{t.story}</h2>
@@ -111,7 +140,7 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
             </div>
           </section>
 
-          <section id="schedule" className="sg-card sg-botanical p-8 md:p-16">
+          <section id="schedule" className="sg-card sg-botanical sg-animate p-8 md:p-16">
             <div className="text-center mb-10"><p className="sg-kicker mb-4">A day to remember</p><h2 className="sg-heading">{t.schedule}</h2></div>
             <div className="max-w-2xl mx-auto relative">
               <div className="absolute left-[22px] top-3 bottom-3 w-px" style={{background:palette.line}}/>
@@ -131,7 +160,7 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
             <div className="min-h-[260px] md:min-h-[420px] order-1 md:order-2"><img src={venueImage} onError={e=>{(e.currentTarget as HTMLImageElement).src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1200';}} className="sg-photo" alt="Wedding venue"/></div>
           </section>
 
-          <section id="gallery" className="sg-card p-7 md:p-12">
+          <section id="gallery" className="sg-card sg-animate p-7 md:p-12">
             <div className="text-center mb-8"><p className="sg-kicker mb-3">Little moments, forever</p><h2 className="sg-heading">{t.gallery}</h2></div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 items-center">
               {gallery.map((src,i)=><button type="button" key={src+i} onClick={()=>setLightboxIndex(i)} className={`sg-photo-frame group relative text-left ${i===0?'row-span-2 h-[300px] md:h-[390px]':'h-[145px] md:h-[188px]'}`} aria-label={`Open gallery photo ${i+1}`}>
@@ -142,7 +171,7 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
             </div>
           </section>
 
-          <section id="rsvp" className="sg-card sg-botanical p-10 md:p-20 text-center">
+          <section id="rsvp" className="sg-card sg-botanical sg-animate p-10 md:p-20 text-center">
             <p className="sg-kicker mb-4">Kindly reply</p><h2 className="sg-heading mb-7">{t.rsvp}</h2>
             <p className="max-w-md mx-auto mb-8 text-lg">{t.reply}</p>
             <button className="sg-button" style={{background:palette.primary,color:'#fff'}} onClick={()=>setShowRsvp(true)}>{t.rsvp} →</button>
