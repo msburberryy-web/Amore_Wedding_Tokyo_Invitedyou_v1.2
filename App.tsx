@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo, Suspense } from 'react';
 import { WeddingData, Language, DEFAULT_DATA, LocalizedString } from './types';
+import { validateWeddingData } from './wedding-schema';
 import LanguageSwitch from './components/LanguageSwitch';
 import Countdown from './components/Countdown';
 import RsvpForm from './components/RsvpForm'; 
@@ -246,21 +247,28 @@ const App: React.FC = () => {
   // 1. Initialization & Data Loading
   useEffect(() => {
     if (_isPreviewMode) {
-      fetch(`./templates/${_previewTemplate}.json`)
-        .then(res => { if (!res.ok) throw new Error('Preview template not found'); return res.json(); })
-        .then(templateData => {
-          const demo = {
-            ...DEFAULT_DATA, ...templateData,
-            groomName: { en: 'Alexander James', ja: 'アレクサンダー', my: 'အလက်ဇန်းဒါး' },
-            brideName: { en: 'Charlotte Rose', ja: 'シャーロット', my: 'ချာလော့' },
-            date: '2027-10-16T14:30:00+09:00', rsvpDeadline: '2027-09-01',
-            location: { ...DEFAULT_DATA.location, ...(templateData.location || {}), name: { en: 'The Garden House', ja: 'ガーデンハウス', my: 'The Garden House' }, address: { en: '1-1 Example Street, Tokyo, Japan', ja: '東京都サンプル通り1-1', my: 'Tokyo, Japan' }, mapUrl: 'https://maps.google.com/maps?q=Tokyo%20Japan&z=13&output=embed' },
-            message: { en: 'With joyful hearts, we invite you to join us as we celebrate the beginning of our life together.', ja: '私たちの新しい人生の始まりを、皆様とご一緒にお祝いできましたら幸いです。', my: 'ကျွန်ုပ်တို့၏ ဘဝသစ်အစပြုရာ မင်္ဂလာနေ့လေးတွင် အတူတကွ ပါဝင်ဆင်နွှဲပေးကြပါရန် ဖိတ်ကြားအပ်ပါသည်။' },
-            googleFormUrl: '', googleScriptUrl: '', musicUrl: '',
-            images: { ...(templateData.images || {}), hero: templateData.images?.hero || 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=85&w=1800', groom: templateData.images?.groom || 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=85&w=800', bride: templateData.images?.bride || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=85&w=800' },
-            gallery: templateData.gallery?.filter((image: string) => !image.includes('[event-folder]')) || ['https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=85&w=900','https://images.unsplash.com/photo-1511285560982-1351cdeb9821?auto=format&fit=crop&q=85&w=900','https://images.unsplash.com/photo-1520854221256-17451cc330e7?auto=format&fit=crop&q=85&w=900','https://images.unsplash.com/photo-1522673607200-1645062cd495?auto=format&fit=crop&q=85&w=900']
-          };
-          setData(demo); setDataLoaded(true);
+      Promise.all([
+        fetch('./preview-wedding.json').then(res => { if (!res.ok) throw new Error('Shared preview data unavailable'); return res.json(); }),
+        fetch(`./designs/${_previewTemplate}.json`).then(res => { if (!res.ok) throw new Error('Design configuration unavailable'); return res.json(); })
+      ])
+        .then(([weddingData, designConfig]) => {
+          // All templates render the same canonical wedding record. A design may only override
+          // presentation tokens; it cannot replace names, schedule, venue, RSVP or guest content.
+          const demo: WeddingData = validateWeddingData({
+            ...DEFAULT_DATA,
+            ...weddingData,
+            ...designConfig,
+            location: { ...DEFAULT_DATA.location, ...(weddingData.location || {}) },
+            images: { ...DEFAULT_DATA.images, ...(weddingData.images || {}) },
+            theme: { ...DEFAULT_DATA.theme, ...(designConfig.theme || {}) },
+            fonts: { ...DEFAULT_DATA.fonts, ...(designConfig.fonts || {}) },
+            visuals: { ...DEFAULT_DATA.visuals, ...(designConfig.visuals || {}) },
+            googleFormUrl: '',
+            googleScriptUrl: '',
+            musicUrl: ''
+          });
+          setData(demo);
+          setDataLoaded(true);
         })
         .catch(() => { setData(DEFAULT_DATA); setDataLoaded(true); });
       return;
