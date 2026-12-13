@@ -151,27 +151,26 @@
   "dressCode": {
     "show": true,
     "colors": [
-      "#171717",
-      "#F7F3EA",
       "#C5A66A",
-      "#8B8178"
+      "#242424",
+      "#F2EEE7",
+      "#FFFDF8"
     ],
     "note": {
-      "en": "Black-tie elegance in black, ivory and champagne tones.",
-      "ja": "ブラック、アイボリー、シャンパンカラーのエレガントな装いで。",
-      "my": "Black၊ ivory နှင့် champagne အရောင်များဖြင့် elegant ဝတ်ဆင်ပါ။"
+      "en": "Black-tie elegance with ivory, charcoal and champagne gold.",
+      "ja": "Black-tie elegance with ivory, charcoal and champagne gold.",
+      "my": "Black-tie elegance with ivory, charcoal and champagne gold."
     }
   },
   "showGallery": true,
   "gallery": [
-    "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=85&w=900",
-    "https://images.unsplash.com/photo-1511285560982-1351cdeb9821?auto=format&fit=crop&q=85&w=900",
-    "https://images.unsplash.com/photo-1520854221256-17451cc330e7?auto=format&fit=crop&q=85&w=900",
-    "https://images.unsplash.com/photo-1522673607200-1645062cd495?auto=format&fit=crop&q=85&w=900"
+    "https://images.unsplash.com/photo-1519225421980-888cb6c1b1c0?auto=format&fit=crop&q=88&w=900",
+    "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&q=88&w=900",
+    "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=88&w=900"
   ],
   "musicUrl": "",
   "images": {
-    "hero": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=85&w=1800",
+    "hero": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=88&w=1600",
     "groom": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=85&w=800",
     "bride": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=85&w=800",
     "pageBackground": ""
@@ -179,8 +178,8 @@
   "theme": {
     "primary": "#C5A66A",
     "text": "#242424",
-    "backgroundTint": "#171717",
-    "cardBackground": "#F7F3EA",
+    "backgroundTint": "#F2EEE7",
+    "cardBackground": "#FFFDF8",
     "border": "#C5A66A"
   },
   "fonts": {
