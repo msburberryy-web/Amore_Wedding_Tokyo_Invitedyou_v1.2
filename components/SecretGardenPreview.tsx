@@ -134,7 +134,11 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
           <section id="gallery" className="sg-card p-7 md:p-12">
             <div className="text-center mb-8"><p className="sg-kicker mb-3">Little moments, forever</p><h2 className="sg-heading">{t.gallery}</h2></div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 items-center">
-              {gallery.slice(0,4).map((src,i)=><div key={src+i} className={i===0?'row-span-2 h-[300px] md:h-[390px]':'h-[145px] md:h-[188px]'}><img src={src} className="sg-photo" alt="Wedding gallery"/></div>)}
+              {gallery.map((src,i)=><button type="button" key={src+i} onClick={()=>setLightboxIndex(i)} className={`sg-photo-frame group relative text-left ${i===0?'row-span-2 h-[300px] md:h-[390px]':'h-[145px] md:h-[188px]'}`} aria-label={`Open gallery photo ${i+1}`}>
+                <img src={src} onError={e=>{(e.currentTarget as HTMLImageElement).src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1200';}} className="sg-photo" alt={`Wedding gallery photo ${i+1}`}/>
+                <span className="absolute bottom-2 right-2 rounded-full bg-white/85 p-2 opacity-0 group-hover:opacity-100 transition-opacity"><Camera size={15}/></span>
+              </button>)}
+            </div>)}
             </div>
           </section>
 
@@ -155,6 +159,13 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
           {[['Envelope', 'welcome',<Heart size={15}/>],['Story','story',<Leaf size={15}/>],['Event','schedule',<Clock3 size={15}/>],['Venue','venue',<MapPin size={15}/>],['Gallery','gallery',<Camera size={15}/>],['RSVP','rsvp',<CalendarDays size={15}/>]].map(([label,id,icon])=><button key={String(id)} onClick={()=>id==='rsvp'?setShowRsvp(true):jump(String(id))} className="flex flex-col items-center justify-center px-2 sm:px-3 text-[9px] gap-1" style={{color:palette.ink}}>{icon}<span>{label}</span></button>)}
         </div>
 
+        {lightboxIndex !== null && <div className="fixed inset-0 z-[80] bg-[#17180f]/95 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Photo gallery" onClick={()=>setLightboxIndex(null)}>
+          <button type="button" aria-label="Close gallery" className="absolute top-5 right-5 text-white p-3" onClick={()=>setLightboxIndex(null)}><X size={25}/></button>
+          <button type="button" aria-label="Previous photo" className="absolute left-2 sm:left-6 text-white p-3" onClick={e=>{e.stopPropagation();setLightboxIndex(i=>(i===null?0:(i-1+gallery.length)%gallery.length));}}><ChevronDown className="rotate-90" size={30}/></button>
+          <img src={gallery[lightboxIndex]} onError={e=>{(e.currentTarget as HTMLImageElement).src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1200';}} alt={`Gallery photo ${lightboxIndex+1}`} className="max-h-[82vh] max-w-[88vw] object-contain shadow-2xl" onClick={e=>e.stopPropagation()}/>
+          <button type="button" aria-label="Next photo" className="absolute right-2 sm:right-6 text-white p-3" onClick={e=>{e.stopPropagation();setLightboxIndex(i=>(i===null?0:(i+1)%gallery.length));}}><ChevronDown className="-rotate-90" size={30}/></button>
+          <p className="absolute bottom-5 text-white/80 text-xs tracking-widest">{lightboxIndex+1} / {gallery.length}</p>
+        </div>}
         <section className="pb-10 text-center">
           <p className="sg-kicker mb-4">Color Variations</p>
           <div className="flex justify-center gap-5">
