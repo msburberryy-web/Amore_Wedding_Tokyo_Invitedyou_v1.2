@@ -152,6 +152,7 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
             </div>
           </section>
 
+          {data.showSchedule && (
           <section id="schedule" className="sg-card sg-botanical sg-animate p-8 md:p-16">
             <div className="text-center mb-10"><p className="sg-kicker mb-4">A day to remember</p><h2 className="sg-heading">{t.schedule}</h2></div>
             <div className="max-w-2xl mx-auto relative">
@@ -162,6 +163,8 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
               </div>)}
             </div>
           </section>
+
+          )}
 
           <section id="venue" className="grid md:grid-cols-2 sg-card sg-animate overflow-hidden">
             <div className="p-8 md:p-14 text-center flex flex-col justify-center order-2 md:order-1">
@@ -178,6 +181,7 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
             </div>
           </section>
 
+          {data.showGallery && (
           <section id="gallery" className="sg-card sg-animate p-7 md:p-12">
             <div className="text-center mb-8"><p className="sg-kicker mb-3">Little moments, forever</p><h2 className="sg-heading">{t.gallery}</h2></div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 items-center">
@@ -187,6 +191,8 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
               </button>)}
             </div>
           </section>
+
+          )}
 
           <section id="rsvp" className="sg-card sg-botanical sg-animate overflow-hidden">
             <div className="p-8 md:p-14 text-center">
