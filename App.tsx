@@ -24,6 +24,8 @@ const _isUploadMode = _urlParams.get('mode') === 'upload';
 const _uploadEvent  = _urlParams.get('event') || '';
 const _isCatalogMode = _urlParams.get('mode') === 'catalog';
 const _isCustomizeMode = _urlParams.get('mode') === 'customize';
+const _isPreviewMode = _urlParams.get('mode') === 'preview';
+const _previewTemplate = _urlParams.get('template') || '';
 const _customizeTemplate = _urlParams.get('template') || '';
 
 const TRANSLATIONS = {
@@ -232,6 +234,26 @@ const App: React.FC = () => {
 
   // 1. Initialization & Data Loading
   useEffect(() => {
+    if (_isPreviewMode) {
+      fetch(`./templates/${_previewTemplate}.json`)
+        .then(res => { if (!res.ok) throw new Error('Preview template not found'); return res.json(); })
+        .then(templateData => {
+          const demo = {
+            ...DEFAULT_DATA, ...templateData,
+            groomName: { en: 'Alexander James', ja: 'アレクサンダー', my: 'အလက်ဇန်းဒါး' },
+            brideName: { en: 'Charlotte Rose', ja: 'シャーロット', my: 'ချာလော့' },
+            date: '2027-10-16T14:30:00+09:00', rsvpDeadline: '2027-09-01',
+            location: { ...DEFAULT_DATA.location, ...(templateData.location || {}), name: { en: 'The Garden House', ja: 'ガーデンハウス', my: 'The Garden House' }, address: { en: '1-1 Example Street, Tokyo, Japan', ja: '東京都サンプル通り1-1', my: 'Tokyo, Japan' }, mapUrl: 'https://maps.google.com/maps?q=Tokyo%20Japan&z=13&output=embed' },
+            message: { en: 'With joyful hearts, we invite you to join us as we celebrate the beginning of our life together.', ja: '私たちの新しい人生の始まりを、皆様とご一緒にお祝いできましたら幸いです。', my: 'ကျွန်ုပ်တို့၏ ဘဝသစ်အစပြုရာ မင်္ဂလာနေ့လေးတွင် အတူတကွ ပါဝင်ဆင်နွှဲပေးကြပါရန် ဖိတ်ကြားအပ်ပါသည်။' },
+            googleFormUrl: '', googleScriptUrl: '', musicUrl: '',
+            images: { ...(templateData.images || {}), hero: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=85&w=1800', groom: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=85&w=800', bride: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=85&w=800' },
+            gallery: ['https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=85&w=900','https://images.unsplash.com/photo-1511285560982-1351cdeb9821?auto=format&fit=crop&q=85&w=900','https://images.unsplash.com/photo-1520854221256-17451cc330e7?auto=format&fit=crop&q=85&w=900','https://images.unsplash.com/photo-1522673607200-1645062cd495?auto=format&fit=crop&q=85&w=900']
+          };
+          setData(demo); setDataLoaded(true);
+        })
+        .catch(() => { setData(DEFAULT_DATA); setDataLoaded(true); });
+      return;
+    }
     // SECURITY: Control Admin Access based on Build Environment
     let isBuildEnabled = false;
     
@@ -686,7 +708,9 @@ const App: React.FC = () => {
         </Suspense>
       )}
 
-      {view === 'rsvp' && !isRsvpClosed ? (
+      {_isPreviewMode && <a href="?mode=catalog" className="fixed top-3 left-3 z-[300] rounded-full bg-white/95 px-4 py-2 text-xs font-semibold text-[#465747] shadow-lg">← Back to design catalog · Preview only</a>}
+
+      {view === 'rsvp' && !isRsvpClosed && !_isPreviewMode ? (
         <RsvpForm language={lang} googleScriptUrl={data.googleScriptUrl} faq={processedFaq} weddingData={data} onBack={() => setView('invitation')} />
       ) : (
         <>
@@ -964,7 +988,7 @@ const App: React.FC = () => {
                     </div>
                   )}
                   <div className="border border-wedding-gold p-1 inline-block rounded-full">
-                    <button onClick={() => setView('rsvp')} className="w-full md:w-auto px-16 py-4 bg-wedding-gold text-white font-serif text-xl tracking-widest uppercase hover:bg-wedding-text transition-colors rounded-full shadow-lg">{t.rsvp}</button>
+                    {_isPreviewMode ? <span className="inline-block px-10 py-4 bg-wedding-gold/70 text-white font-serif text-lg rounded-full">RSVP · Preview only</span> : <button onClick={() => setView('rsvp')} className="w-full md:w-auto px-16 py-4 bg-wedding-gold text-white font-serif text-xl tracking-widest uppercase hover:bg-wedding-text transition-colors rounded-full shadow-lg">{t.rsvp}</button>}
                   </div>
                   <p className={`mt-6 font-light text-sm ${pageBgImage ? 'text-[#F6EFE1]/70' : 'text-gray-400'}`}>{t.rsvpNote}</p>
                 </>
