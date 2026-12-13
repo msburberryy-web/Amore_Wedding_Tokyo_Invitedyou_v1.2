@@ -46,19 +46,19 @@
     "seedFile": "templates/coastal_pearl.json"
   },
   {
-    "id": "heritage_romance",
+    "id": "secret_garden",
     "name": {
-      "en": "Heritage Romance",
-      "ja": "ヘリテージ・ロマンス",
-      "my": "Heritage Romance"
+      "en": "The Secret Garden",
+      "ja": "シークレット・ガーデン",
+      "my": "The Secret Garden"
     },
     "description": {
-      "en": "A timeless editorial look pairing warm ivory with oxblood and antique brass.",
-      "ja": "温かみのあるアイボリーに深いワインレッドとアンティークブラスを合わせた、時代を超えるデザイン。",
-      "my": "Warm ivory၊ oxblood red နှင့် antique brass တို့၏ timeless classic ဒီဇိုင်း။"
+      "en": "An immersive garden-inspired invitation with a floral-arch cover, botanical details and an editorial paper-like layout.",
+      "ja": "花々のアーチ、ボタニカルな装飾、紙の質感を生かしたエディトリアルなガーデンウェディング招待状。",
+      "my": "ပန်းပွင့်အဝိုင်းတံခါး၊ botanical အလှဆင်မှုများနှင့် editorial paper texture ပါဝင်သော romantic garden ဒီဇိုင်း။"
     },
-    "previewImage": "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&q=88&w=1600",
-    "seedFile": "templates/heritage_romance.json"
+    "previewImage": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=88&w=1600",
+    "seedFile": "templates/secret_garden.json"
   },
   {
     "id": "minimalist_muse",
