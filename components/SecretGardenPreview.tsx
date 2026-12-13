@@ -1,0 +1,168 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { Camera, CalendarDays, ChevronDown, Clock3, Heart, Leaf, MapPin, Menu, X } from 'lucide-react';
+import { DEFAULT_DATA, Language, WeddingData } from '../types';
+import LanguageSwitch from './LanguageSwitch';
+import RsvpForm from './RsvpForm';
+
+const PALETTES = {
+  sage: { name: 'Sage', primary: '#858A62', ink: '#34372A', paper: '#F7F1E5', card: '#FFFCF5', line: '#D9D0B9', flower: '#F4E9D8' },
+  blush: { name: 'Blush', primary: '#B77F78', ink: '#573D3B', paper: '#FBF0EC', card: '#FFFAF7', line: '#E6C9C2', flower: '#F5DFD9' },
+  lavender: { name: 'Lavender', primary: '#9182A6', ink: '#494052', paper: '#F5F0F7', card: '#FFFCFF', line: '#D8CDE3', flower: '#EAE2F0' }
+};
+type PaletteKey = keyof typeof PALETTES;
+
+const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => void}> = ({ lang, setLang }) => {
+  const [data, setData] = useState<WeddingData>(DEFAULT_DATA);
+  const [paletteKey, setPaletteKey] = useState<PaletteKey>('sage');
+  const [opened, setOpened] = useState(false);
+  const [showRsvp, setShowRsvp] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const palette = PALETTES[paletteKey];
+  const t = useMemo(() => ({
+    en: { welcome:'Welcome', story:'Our Story', schedule:'Event Schedule', venue:'The Venue', gallery:'Gallery', rsvp:'RSVP', reply:'We would be grateful for your response by September 15, 2026.', attend:'I will attend', decline:'I cannot attend', scroll:'SCROLL', invitation:'You are Cordially Invited', thank:'Thank you for being a part of our story.', open:'Open Invitation', storyCopy:'A journey of two hearts, from a chance meeting to a lifetime together.', viewMap:'View on Google Map' },
+    ja: { welcome:'ようこそ', story:'ふたりの物語', schedule:'当日のスケジュール', venue:'会場のご案内', gallery:'ギャラリー', rsvp:'ご出欠', reply:'2026年9月15日までにご返信いただけますと幸いです。', attend:'出席します', decline:'欠席します', scroll:'スクロール', invitation:'心を込めてご招待いたします', thank:'私たちの物語の一部となってくださり、ありがとうございます。', open:'招待状を開く', storyCopy:'偶然の出会いから始まった、ふたりの物語。', viewMap:'Google マップを見る' },
+    my: { welcome:'ကြိုဆိုပါသည်', story:'တို့၏အချစ်ဇာတ်လမ်း', schedule:'ပွဲအစီအစဉ်', venue:'မင်္ဂလာခန်းမ', gallery:'အမှတ်တရဓာတ်ပုံများ', rsvp:'အကြောင်းပြန်ရန်', reply:'စက်တင်ဘာ ၁၅၊ ၂၀၂၆ မတိုင်မီ အကြောင်းပြန်ပေးပါရန် မေတ္တာရပ်ခံပါသည်။', attend:'တက်ရောက်ပါမည်', decline:'မတက်ရောက်နိုင်ပါ', scroll:'အောက်သို့ဆင်းရန်', invitation:'လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်', thank:'ကျွန်ုပ်တို့၏ အမှတ်တရနေ့လေးတွင် ပါဝင်ပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်။', open:'ဖိတ်စာဖွင့်ရန်', storyCopy:'မထင်မှတ်သော တွေ့ဆုံမှုမှ တစ်ဘဝတာအတူတူ လျှောက်လှမ်းခြင်းသို့။', viewMap:'Google Map ကြည့်ရန်' }
+  })[lang], [lang]);
+
+  useEffect(() => {
+    fetch('./templates/secret_garden.json').then(r => { if (!r.ok) throw new Error('Template unavailable'); return r.json(); }).then((v) => {
+      setData({ ...DEFAULT_DATA, ...v, location: { ...DEFAULT_DATA.location, ...(v.location || {}) }, images: { ...DEFAULT_DATA.images, ...(v.images || {}) }, theme: { ...DEFAULT_DATA.theme, ...(v.theme || {}) }, fonts: { ...DEFAULT_DATA.fonts, ...(v.fonts || {}) } });
+    }).catch(() => setData(DEFAULT_DATA));
+  }, []);
+
+  const date = new Date(data.date);
+  const formattedDate = isNaN(date.getTime()) ? 'OCT 16, 2026' : date.toLocaleDateString(lang === 'ja' ? 'ja-JP' : lang === 'my' ? 'en-GB' : 'en-US', { year:'numeric', month:'short', day:'2-digit' }).toUpperCase();
+  const hero = data.images.hero || 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=90&w=1800';
+  const storyImage = 'https://images.unsplash.com/photo-1522673607200-1645062cd495?auto=format&fit=crop&q=88&w=1100';
+  const venueImage = 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=88&w=1100';
+  const gallery = data.gallery?.length ? data.gallery : [storyImage, hero, venueImage];
+  const jump = (id: string) => { document.getElementById(id)?.scrollIntoView({behavior:'smooth'}); setMenuOpen(false); };
+  const names = <>{data.groomName.en}<span className="block italic font-light my-1">&</span>{data.brideName.en}</>;
+
+  if (showRsvp) return <RsvpForm language={lang} googleScriptUrl="" faq={data.faq} weddingData={data} onBack={() => setShowRsvp(false)} />;
+
+  return (
+    <div className="min-h-screen overflow-x-hidden" style={{ background: palette.paper, color: palette.ink, fontFamily: '"Cormorant Garamond", Georgia, serif' }}>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap');
+        .sg-card{background:var(--sg-card);border:1px solid var(--sg-line);box-shadow:0 12px 32px rgba(71,59,39,.08)}
+        .sg-kicker{font:500 9px/1.4 'DM Sans',sans-serif;letter-spacing:.24em;text-transform:uppercase}
+        .sg-heading{font-size:clamp(2.1rem,5vw,4rem);font-weight:400;font-style:italic;line-height:1}
+        .sg-botanical{background-image:radial-gradient(ellipse at 0 0,rgba(131,143,91,.15),transparent 35%),radial-gradient(ellipse at 100% 100%,rgba(202,170,135,.14),transparent 34%)}
+        .sg-photo{object-fit:cover;width:100%;height:100%}
+        .sg-button{border:1px solid var(--sg-primary);border-radius:999px;padding:11px 24px;font:500 10px 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+        @media(min-width:900px){.sg-content{max-width:1180px;margin:auto;padding-left:36px;padding-right:36px}}
+      `}</style>
+      <div style={{'--sg-primary':palette.primary,'--sg-ink':palette.ink,'--sg-paper':palette.paper,'--sg-card':palette.card,'--sg-line':palette.line} as React.CSSProperties}>
+        <div className="fixed top-3 right-3 z-40 flex items-center gap-2 rounded-full bg-white/80 backdrop-blur px-3 py-2 shadow-sm">
+          <LanguageSwitch current={lang} onChange={setLang} />
+          <button aria-label="Menu" onClick={() => setMenuOpen(!menuOpen)} className="p-1">{menuOpen ? <X size={17}/> : <Menu size={17}/>}</button>
+        </div>
+        {menuOpen && <div className="fixed top-16 right-4 z-40 sg-card p-5 flex flex-col gap-3 text-sm">{[['Our Story','story'],['Event Schedule','schedule'],['The Venue','venue'],['Gallery','gallery'],['RSVP','rsvp']].map(([label,id])=><button key={id} onClick={()=>id==='rsvp'?setShowRsvp(true):jump(id)} className="text-left">{label}</button>)}</div>}
+
+        {!opened && <div className="fixed inset-0 z-50 flex items-center justify-center p-6" style={{background:palette.paper}}>
+          <div className="absolute inset-0 opacity-40 sg-botanical"/>
+          <div className="relative w-full max-w-md text-center">
+            <div className="mx-auto relative w-64 h-48 sm:w-80 sm:h-56 sg-card overflow-hidden" style={{background:'#F8F1E3',clipPath:'polygon(0 0,100% 0,100% 100%,50% 66%,0 100%)'}}>
+              <div className="absolute inset-0 opacity-30" style={{backgroundImage:'url(https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80)',backgroundSize:'cover',backgroundPosition:'center'}}/>
+              <div className="absolute inset-0 flex items-center justify-center"><span className="rounded-full px-5 py-3 text-white text-xs tracking-widest shadow-lg" style={{background:palette.primary}}>N & H</span></div>
+            </div>
+            <p className="mt-8 sg-kicker">Amoré Wedding Tokyo</p>
+            <p className="mt-3 text-3xl italic">{t.invitation}</p>
+            <button className="sg-button mt-7" style={{background:palette.primary,color:'#fff'}} onClick={()=>setOpened(true)}>{t.open} →</button>
+          </div>
+        </div>}
+
+        <header className="relative min-h-[92svh] md:min-h-[900px] flex items-center justify-center px-4 py-16">
+          <div className="absolute inset-0">
+            <img src={hero} className="sg-photo" alt="Garden wedding arch"/>
+            <div className="absolute inset-0" style={{background:'linear-gradient(180deg,rgba(248,242,229,.14),rgba(248,242,229,.12) 50%,rgba(248,242,229,.6))'}}/>
+          </div>
+          <div className="relative text-center w-full max-w-xl px-5 py-14 md:py-20" style={{background:'rgba(250,247,238,.72)',backdropFilter:'blur(2px)',border:'1px solid rgba(255,255,255,.65)'}}>
+            <p className="sg-kicker mb-7">The Wedding Of</p>
+            <h1 className="text-5xl sm:text-7xl md:text-8xl italic leading-[.92]">{names}</h1>
+            <div className="w-14 h-px mx-auto my-7" style={{background:palette.primary}}/>
+            <p className="sg-kicker">{formattedDate}</p>
+            <p className="sg-kicker mt-2">{data.location.name.en}</p>
+            <button onClick={()=>jump('welcome')} className="mt-16 sg-kicker">{t.scroll} <ChevronDown className="mx-auto mt-2" size={16}/></button>
+          </div>
+        </header>
+
+        <main className="sg-content px-4 py-12 md:py-20 space-y-8 md:space-y-12">
+          <section id="welcome" className="sg-card sg-botanical text-center relative p-10 md:p-20 overflow-hidden">
+            <div className="absolute top-0 left-0 w-32 h-32 opacity-60" style={{background:'url(https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=500&q=80) center/cover',maskImage:'linear-gradient(135deg,#000,transparent)'}}/>
+            <h2 className="sg-heading mb-7">{t.welcome}</h2>
+            <p className="max-w-md mx-auto text-lg leading-relaxed">{data.message[lang]}</p>
+            <div className="w-14 h-px mx-auto my-8" style={{background:palette.primary}}/>
+            <p className="text-sm italic">{t.thank}</p>
+          </section>
+
+          <section id="story" className="grid md:grid-cols-2 sg-card overflow-hidden">
+            <div className="min-h-[300px] md:min-h-[520px]"><img src={storyImage} className="sg-photo" alt="Couple in a garden"/></div>
+            <div className="sg-botanical p-8 md:p-16 flex flex-col justify-center text-center">
+              <p className="sg-kicker mb-5">A story in bloom</p><h2 className="sg-heading mb-7">{t.story}</h2>
+              <p className="text-lg leading-relaxed max-w-sm mx-auto">{t.storyCopy}</p>
+              <span className="mt-8 mx-auto" style={{color:palette.primary}}><Leaf size={26}/></span>
+            </div>
+          </section>
+
+          <section id="schedule" className="sg-card sg-botanical p-8 md:p-16">
+            <div className="text-center mb-10"><p className="sg-kicker mb-4">A day to remember</p><h2 className="sg-heading">{t.schedule}</h2></div>
+            <div className="max-w-2xl mx-auto relative">
+              <div className="absolute left-[22px] top-3 bottom-3 w-px" style={{background:palette.line}}/>
+              {(data.schedule || []).map((item,i)=><div key={i} className="relative grid grid-cols-[44px_74px_1fr] md:grid-cols-[44px_100px_1fr] items-center gap-3 py-4">
+                <span className="relative z-10 w-11 h-11 rounded-full flex items-center justify-center bg-white border" style={{borderColor:palette.line,color:palette.primary}}>{i===0?<Heart size={17}/>:i===1?<Leaf size={17}/>:<CalendarDays size={17}/>}</span>
+                <span className="text-lg">{item.time}</span><span className="text-base">{item.title[lang]}</span>
+              </div>)}
+            </div>
+          </section>
+
+          <section id="venue" className="grid md:grid-cols-2 sg-card overflow-hidden">
+            <div className="p-8 md:p-14 text-center flex flex-col justify-center order-2 md:order-1">
+              <p className="sg-kicker mb-4">Where we gather</p><h2 className="sg-heading mb-5">{t.venue}</h2>
+              <p className="text-2xl">{data.location.name[lang]}</p><p className="text-sm mt-2 leading-relaxed">{data.location.address[lang]}</p>
+              <a className="sg-button mt-7 self-center" href={data.location.mapUrl || 'https://maps.google.com/?q='+encodeURIComponent(data.location.address.en)} target="_blank" rel="noreferrer">{t.viewMap} ↗</a>
+            </div>
+            <div className="min-h-[260px] md:min-h-[420px] order-1 md:order-2"><img src={venueImage} className="sg-photo" alt="Wedding venue"/></div>
+          </section>
+
+          <section id="gallery" className="sg-card p-7 md:p-12">
+            <div className="text-center mb-8"><p className="sg-kicker mb-3">Little moments, forever</p><h2 className="sg-heading">{t.gallery}</h2></div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 items-center">
+              {gallery.slice(0,4).map((src,i)=><div key={src+i} className={i===0?'row-span-2 h-[300px] md:h-[390px]':'h-[145px] md:h-[188px]'}><img src={src} className="sg-photo" alt="Wedding gallery"/></div>)}
+            </div>
+          </section>
+
+          <section id="rsvp" className="sg-card sg-botanical p-10 md:p-20 text-center">
+            <p className="sg-kicker mb-4">Kindly reply</p><h2 className="sg-heading mb-7">{t.rsvp}</h2>
+            <p className="max-w-md mx-auto mb-8 text-lg">{t.reply}</p>
+            <button className="sg-button" style={{background:palette.primary,color:'#fff'}} onClick={()=>setShowRsvp(true)}>{t.rsvp} →</button>
+          </section>
+
+          <footer className="text-center py-16">
+            <div className="text-5xl italic mb-4">{data.groomName.en.charAt(0)}&{data.brideName.en.charAt(0)}</div>
+            <div className="w-16 h-px mx-auto mb-5" style={{background:palette.primary}}/>
+            <p className="text-xl italic mb-2">{t.thank}</p><p className="sg-kicker mt-8">Amoré Wedding Tokyo</p>
+          </footer>
+        </main>
+
+        <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 rounded-full bg-white/90 shadow-lg border px-2 py-2 flex items-center gap-1" style={{borderColor:palette.line}}>
+          {[['Envelope', 'welcome',<Heart size={15}/>],['Story','story',<Leaf size={15}/>],['Event','schedule',<Clock3 size={15}/>],['Venue','venue',<MapPin size={15}/>],['Gallery','gallery',<Camera size={15}/>],['RSVP','rsvp',<CalendarDays size={15}/>]].map(([label,id,icon])=><button key={String(id)} onClick={()=>id==='rsvp'?setShowRsvp(true):jump(String(id))} className="flex flex-col items-center justify-center px-2 sm:px-3 text-[9px] gap-1" style={{color:palette.ink}}>{icon}<span>{label}</span></button>)}
+        </div>
+
+        <section className="pb-10 text-center">
+          <p className="sg-kicker mb-4">Color Variations</p>
+          <div className="flex justify-center gap-5">
+            {(Object.keys(PALETTES) as PaletteKey[]).map(key=><button key={key} onClick={()=>setPaletteKey(key)} className="text-center">
+              <span className="block w-16 h-24 sm:w-20 sm:h-28 rounded-xl border-2 shadow overflow-hidden mb-2" style={{borderColor:paletteKey===key?PALETTES[key].primary:'#fff',background:PALETTES[key].paper}}>
+                <span className="block h-10 mt-4 mx-2 rounded-sm" style={{background:PALETTES[key].flower}}/><span className="block h-2 mx-3 mt-2 rounded" style={{background:PALETTES[key].primary}}/>
+              </span><span className="text-xs">{PALETTES[key].name}{key==='sage'?' (Default)':''}</span>
+            </button>)}
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+};
+
+export default SecretGardenPreview;
