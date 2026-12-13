@@ -1,0 +1,23 @@
+{
+  "theme": {
+    "primary": "#8FAAB5",
+    "text": "#334B59",
+    "backgroundTint": "#F1F5F5",
+    "cardBackground": "#FFFFFF",
+    "border": "#D7C9B8"
+  },
+  "fonts": {
+    "en": "\"Cormorant Garamond\"",
+    "ja": "\"Shippori Mincho\"",
+    "my": "\"Noto Serif Myanmar\""
+  },
+  "titleFonts": {
+    "en": "\"Cormorant Garamond\"",
+    "ja": "\"Shippori Mincho\"",
+    "my": "\"Noto Serif Myanmar\""
+  },
+  "visuals": {
+    "enableAnimations": true,
+    "enableEnvelope": true
+  }
+}
