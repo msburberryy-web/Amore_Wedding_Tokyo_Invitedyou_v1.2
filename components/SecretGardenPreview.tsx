@@ -15,10 +15,12 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
   const [data, setData] = useState<WeddingData>(DEFAULT_DATA);
   const [paletteKey, setPaletteKey] = useState<PaletteKey>('sage');
   const [opened, setOpened] = useState(false);
+  const [envelopeOpening, setEnvelopeOpening] = useState(false);
   const [showRsvp, setShowRsvp] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const palette = PALETTES[paletteKey];
+  const openEnvelope = () => { if (envelopeOpening || opened) return; setEnvelopeOpening(true); window.setTimeout(() => setOpened(true), 850); };
   const t = useMemo(() => ({
     en: { welcome:'Welcome', story:'Our Story', schedule:'Event Schedule', venue:'The Venue', gallery:'Gallery', rsvp:'RSVP', reply:'We would be grateful for your response by September 15, 2026.', attend:'I will attend', decline:'I cannot attend', scroll:'SCROLL', invitation:'You are Cordially Invited', thank:'Thank you for being a part of our story.', open:'Open Invitation', storyCopy:'A journey of two hearts, from a chance meeting to a lifetime together.', viewMap:'View on Google Map' },
     ja: { welcome:'ようこそ', story:'ふたりの物語', schedule:'当日のスケジュール', venue:'会場のご案内', gallery:'ギャラリー', rsvp:'ご出欠', reply:'2026年9月15日までにご返信いただけますと幸いです。', attend:'出席します', decline:'欠席します', scroll:'スクロール', invitation:'心を込めてご招待いたします', thank:'私たちの物語の一部となってくださり、ありがとうございます。', open:'招待状を開く', storyCopy:'偶然の出会いから始まった、ふたりの物語。', viewMap:'Google マップを見る' },
@@ -79,7 +81,7 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
         .sg-kicker{font:500 9px/1.4 'DM Sans',sans-serif;letter-spacing:.24em;text-transform:uppercase}
         .sg-heading{font-size:clamp(2.1rem,5vw,4rem);font-weight:400;font-style:italic;line-height:1}
         .sg-botanical{background-image:radial-gradient(ellipse at 0 0,rgba(131,143,91,.15),transparent 35%),radial-gradient(ellipse at 100% 100%,rgba(202,170,135,.14),transparent 34%)}
-        .sg-photo{object-fit:cover;width:100%;height:100%;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1)}\n        .sg-photo-frame{overflow:hidden;background:linear-gradient(135deg,#e8e0d0,#f9f4e9)}\n        .sg-photo-frame:hover .sg-photo{transform:scale(1.045)}\n        .sg-envelope{position:relative;isolation:isolate;background:linear-gradient(145deg,#fffdf7,#e9dfc9);box-shadow:0 24px 70px rgba(61,52,34,.22);border:1px solid #d9c9a8;border-radius:5px}\n        .sg-envelope:before{content:'';position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.6%,#dfd2b8 50%,transparent 50.5%),linear-gradient(215deg,transparent 49.6%,#e6d9c1 50%,transparent 50.5%);z-index:1;pointer-events:none}\n        .sg-envelope:after{content:'';position:absolute;left:0;right:0;bottom:0;height:68%;background:linear-gradient(145deg,transparent 49.5%,#f4ecdc 50%,#e6dac3 100%);clip-path:polygon(0 100%,50% 0,100% 100%);z-index:2;pointer-events:none}\n        .sg-envelope-flap{position:absolute;inset:0 0 auto;height:56%;background:linear-gradient(180deg,#eee4d1,#e4d7bd);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .85s cubic-bezier(.2,.8,.2,1);z-index:3}\n        .sg-reveal{animation:sg-rise .9s cubic-bezier(.2,.7,.2,1) both}\n        @keyframes sg-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}\n        .sg-animate{opacity:0;transform:translateY(28px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}\n        .sg-animate.sg-visible{opacity:1;transform:translateY(0)}\n        @media(prefers-reduced-motion:reduce){.sg-animate{opacity:1;transform:none;transition:none}.sg-photo{transition:none}}
+        .sg-photo{object-fit:cover;width:100%;height:100%;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1)}\n        .sg-photo-frame{overflow:hidden;background:linear-gradient(135deg,#e8e0d0,#f9f4e9)}\n        .sg-photo-frame:hover .sg-photo{transform:scale(1.045)}\n        .sg-envelope{position:relative;isolation:isolate;background:linear-gradient(145deg,#fffdf7,#e9dfc9);box-shadow:0 24px 70px rgba(61,52,34,.22);border:1px solid #d9c9a8;border-radius:5px}\n        .sg-envelope:before{content:'';position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.6%,#dfd2b8 50%,transparent 50.5%),linear-gradient(215deg,transparent 49.6%,#e6d9c1 50%,transparent 50.5%);z-index:1;pointer-events:none}\n        .sg-envelope:after{content:'';position:absolute;left:0;right:0;bottom:0;height:68%;background:linear-gradient(145deg,transparent 49.5%,#f4ecdc 50%,#e6dac3 100%);clip-path:polygon(0 100%,50% 0,100% 100%);z-index:2;pointer-events:none}\n        .sg-envelope-open .sg-envelope-flap{transform:rotateX(180deg)}\n        .sg-envelope-flap{position:absolute;inset:0 0 auto;height:56%;background:linear-gradient(180deg,#eee4d1,#e4d7bd);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .85s cubic-bezier(.2,.8,.2,1);z-index:3}\n        .sg-reveal{animation:sg-rise .9s cubic-bezier(.2,.7,.2,1) both}\n        @keyframes sg-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}\n        .sg-animate{opacity:0;transform:translateY(28px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}\n        .sg-animate.sg-visible{opacity:1;transform:translateY(0)}\n        @media(prefers-reduced-motion:reduce){.sg-animate{opacity:1;transform:none;transition:none}.sg-photo{transition:none}}
         .sg-button{border:1px solid var(--sg-primary);border-radius:999px;padding:11px 24px;font:500 10px 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase}
         @media(min-width:900px){.sg-content{max-width:1180px;margin:auto;padding-left:36px;padding-right:36px}}
       `}</style>
@@ -94,7 +96,7 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
           <div className="absolute inset-0 sg-botanical opacity-80"/>
           <div className="relative w-full max-w-sm text-center sg-reveal">
             <p className="sg-kicker mb-5">A little something for you</p>
-            <button type="button" aria-label={t.open} onClick={()=>setOpened(true)} className="sg-envelope w-full aspect-[1.48] overflow-hidden">
+            <button type="button" aria-label={t.open} onClick={openEnvelope} className={`sg-envelope w-full aspect-[1.48] overflow-hidden ${envelopeOpening ? "sg-envelope-open" : ""}`}>
               <div className="absolute inset-0 opacity-35" style={{backgroundImage:"radial-gradient(ellipse at 20% 20%,rgba(131,143,91,.28),transparent 45%),radial-gradient(ellipse at 80% 70%,rgba(202,170,135,.28),transparent 45%)"}}/>
               <div className="absolute inset-0 z-[4] flex flex-col items-center justify-center pt-3">
                 <span className="sg-kicker text-[#746746]">With love</span><span className="mt-2 text-4xl italic text-[#4b4938]">N <span className="text-2xl">&</span> H</span>
@@ -102,7 +104,7 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
               </div><div className="sg-envelope-flap"/>
             </button>
             <p className="mt-7 sg-kicker">Amoré Wedding Tokyo</p><p className="mt-3 text-3xl italic">{t.invitation}</p>
-            <button className="sg-button mt-6" style={{background:palette.primary,color:"#fff"}} onClick={()=>setOpened(true)}>{t.open} →</button>
+            <button className="sg-button mt-6" style={{background:palette.primary,color:"#fff"}} onClick={openEnvelope}>{t.open} →</button>
             <p className="mt-4 text-xs opacity-60">Tap the envelope to begin</p>
           </div>
         </div>}
