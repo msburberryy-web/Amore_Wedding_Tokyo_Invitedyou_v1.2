@@ -12,22 +12,22 @@ interface TemplateEntry {
 const T = {
   en: {
     title: 'Choose Your Invitation',
-    subtitle: 'Pick a design below, then customize it with your own names, date, and details.',
-    useThis: 'Customize this template',
+    subtitle: 'Explore complete sample invitations before choosing the design for your wedding.',
+    useThis: 'Preview Design',
     loading: 'Loading templates…',
     empty: 'No templates available right now — please check back soon.'
   },
   ja: {
     title: 'デザインを選んでください',
-    subtitle: '下のデザインから選んで、お名前や日付などを入力してください。',
-    useThis: 'このテンプレートを使う',
+    subtitle: '完成した招待状のサンプルを見て、デザインをお選びください。'
+    useThis: 'デザインをプレビュー',
     loading: '読み込み中…',
     empty: '現在利用可能なテンプレートはありません。'
   },
   my: {
     title: 'သင့်ဖိတ်စာကို ရွေးချယ်ပါ',
-    subtitle: 'အောက်ပါ ဒီဇိုင်းများထဲမှ ရွေးချယ်ပြီး သင့်ကိုယ်ပိုင် အချက်အလက်များ ဖြည့်ပါ။',
-    useThis: 'ဤတမ်ပလိတ်ကို အသုံးပြုမည်',
+    subtitle: 'ဒီဇိုင်းတစ်ခုချင်းစီ၏ ပြည့်စုံသော နမူနာဖိတ်စာကို ကြည့်ရှုပြီး ရွေးချယ်နိုင်ပါသည်။'
+    useThis: 'ဒီဇိုင်းကြည့်ရန်',
     loading: 'လုပ်ဆောင်နေသည်…',
     empty: 'ယခုအချိန်တွင် တမ်ပလိတ်များ မရှိပါ။'
   }
@@ -82,7 +82,7 @@ const Catalog: React.FC<Props> = ({ lang, setLang }) => {
                 <h2 className="text-lg font-semibold text-[#4A4A4A] mb-1">{tpl.name[lang] || tpl.name.en}</h2>
                 <p className="text-sm text-gray-500 mb-4">{tpl.description[lang] || tpl.description.en}</p>
                 <a
-                  href={`?mode=customize&template=${tpl.id}`}
+                  href={`?mode=preview&template=${tpl.id}`}
                   className="inline-block w-full text-center bg-[#C5A059] text-white rounded-lg py-3 font-medium hover:bg-[#b8904a] transition-colors"
                 >
                   {t.useThis}
