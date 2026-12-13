@@ -1,0 +1,23 @@
+{
+  "theme": {
+    "primary": "#B89A62",
+    "text": "#242321",
+    "backgroundTint": "#F4F1EB",
+    "cardBackground": "#FFFFFF",
+    "border": "#C9B98F"
+  },
+  "fonts": {
+    "en": "\"Playfair Display\"",
+    "ja": "\"Shippori Mincho\"",
+    "my": "\"Noto Serif Myanmar\""
+  },
+  "titleFonts": {
+    "en": "\"Playfair Display\"",
+    "ja": "\"Shippori Mincho\"",
+    "my": "\"Noto Serif Myanmar\""
+  },
+  "visuals": {
+    "enableAnimations": true,
+    "enableEnvelope": true
+  }
+}
