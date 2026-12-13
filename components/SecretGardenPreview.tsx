@@ -19,6 +19,10 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
   const [menuOpen, setMenuOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const palette = PALETTES[paletteKey];
+  const hero = data.images.hero || 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=90&w=1800';
+  const storyImage = data.gallery?.[0] || 'https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=1200';
+  const venueImage = data.gallery?.[1] || 'https://images.pexels.com/photos/169190/pexels-photo-169190.jpeg?auto=compress&cs=tinysrgb&w=1200';
+  const gallery = data.gallery?.length ? data.gallery : [storyImage, hero, venueImage];
   const openEnvelope = () => { if (envelopeOpening || opened) return; setEnvelopeOpening(true); window.setTimeout(() => setOpened(true), 850); };
   const t = useMemo(() => ({
     en: { welcome:'Welcome', story:'Our Story', schedule:'Event Schedule', venue:'The Venue', gallery:'Gallery', rsvp:'RSVP', reply:'We would be grateful for your response by September 15, 2026.', attend:'I will attend', decline:'I cannot attend', scroll:'SCROLL', invitation:'You are Cordially Invited', thank:'Thank you for being a part of our story.', open:'Open Invitation', storyCopy:'A journey of two hearts, from a chance meeting to a lifetime together.', viewMap:'View on Google Map' },
@@ -63,10 +67,6 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
 
   const date = new Date(data.date);
   const formattedDate = isNaN(date.getTime()) ? 'OCT 16, 2026' : date.toLocaleDateString(lang === 'ja' ? 'ja-JP' : lang === 'my' ? 'en-GB' : 'en-US', { year:'numeric', month:'short', day:'2-digit' }).toUpperCase();
-  const hero = data.images.hero || 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=90&w=1800';
-  const storyImage = data.gallery?.[0] || 'https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=1200';
-  const venueImage = data.gallery?.[1] || 'https://images.pexels.com/photos/169190/pexels-photo-169190.jpeg?auto=compress&cs=tinysrgb&w=1200';
-  const gallery = data.gallery?.length ? data.gallery : [storyImage, hero, venueImage];
   const jump = (id: string) => { document.getElementById(id)?.scrollIntoView({behavior:'smooth'}); setMenuOpen(false); };
   const names = <>{data.groomName.en}<span className="block italic font-light my-1">&</span>{data.brideName.en}</>;
   const mapEmbedUrl = data.location.mapUrl || "https://www.google.com/maps?q=AMANDAN+HILLS,+Atsugi,+Kanagawa,+Japan&output=embed";
