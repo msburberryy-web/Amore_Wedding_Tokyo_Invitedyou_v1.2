@@ -152,28 +152,28 @@
     "show": true,
     "colors": [
       "#899783",
-      "#D8B9AD",
+      "#465747",
       "#F7F4EC",
-      "#A88B62"
+      "#FFFDF8"
     ],
     "note": {
-      "en": "Garden-inspired attire in soft, muted tones.",
-      "ja": "柔らかなニュートラルカラーやガーデンをイメージした装いでお越しください。",
-      "my": "နူးညံ့သော muted အရောင်များနှင့် garden-inspired ဝတ်စုံများကို ရွေးချယ်ဝတ်ဆင်ပေးပါ။"
+      "en": "Soft garden tones, romantic florals and natural textures.",
+      "ja": "Soft garden tones, romantic florals and natural textures.",
+      "my": "Soft garden tones, romantic florals and natural textures."
     }
   },
   "showGallery": true,
   "gallery": [
-    "./photos/[event-folder]/gallery1.jpg",
-    "./photos/[event-folder]/gallery2.jpg",
-    "./photos/[event-folder]/gallery3.jpg",
-    "./photos/[event-folder]/gallery4.jpg"
+    "https://images.unsplash.com/photo-1511285560982-1351cdeb9821?auto=format&fit=crop&q=88&w=900",
+    "https://images.unsplash.com/photo-1520854221256-17451cc330e7?auto=format&fit=crop&q=88&w=900",
+    "https://images.unsplash.com/photo-1522673607200-1645062cd495?auto=format&fit=crop&q=88&w=900"
   ],
   "musicUrl": "",
   "images": {
-    "hero": "./photos/[event-folder]/cover.jpg",
+    "hero": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=88&w=1600",
     "groom": "./photos/[event-folder]/groom.jpg",
-    "bride": "./photos/[event-folder]/bride.jpg"
+    "bride": "./photos/[event-folder]/bride.jpg",
+    "pageBackground": ""
   },
   "theme": {
     "primary": "#899783",
