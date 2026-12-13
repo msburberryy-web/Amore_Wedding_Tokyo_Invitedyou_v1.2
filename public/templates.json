@@ -1,18 +1,18 @@
 [
   {
-    "id": "starry_night",
+    "id": "modern_noir",
     "name": {
-      "en": "Starry Night",
-      "ja": "星月夜",
-      "my": "ကြယ်စုံည"
+      "en": "Modern Noir",
+      "ja": "モダン・ノワール",
+      "my": "Modern Noir"
     },
     "description": {
-      "en": "A dreamy Van Gogh-inspired night sky theme with elegant script names, a moving photo gallery, and a merged traditional-invitation card.",
-      "ja": "ゴッホの「星月夜」にインスパイアされた、優雅な筆記体のお名前と動くギャラリーが特徴のテーマです。",
-      "my": "ဗန်ဂိုး၏ \"ကြယ်စုံည\" ပန်းချီကားမှ မှတ်ယူထားသော အလှအပရှိသည့် theme တစ်ခုဖြစ်ပါသည်။"
+      "en": "A refined black, ivory and champagne-gold invitation with a contemporary luxury mood.",
+      "ja": "ブラック、アイボリー、シャンパンゴールドで仕上げた、現代的で洗練されたラグジュアリーデザイン。",
+      "my": "Black၊ ivory နှင့် champagne gold တို့ဖြင့် ဖန်တီးထားသော ခေတ်မီ luxury ဒီဇိုင်း။"
     },
-    "previewImage": "./photos/khant_aye/page-bg-terrace.jpg",
-    "seedFile": "templates/starry_night.json"
+    "previewImage": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=85&w=1200",
+    "seedFile": "templates/modern_noir.json"
   },
   {
     "id": "garden_edit",
@@ -28,5 +28,20 @@
     },
     "previewImage": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=85&w=1200",
     "seedFile": "templates/garden_edit.json"
+  },
+  {
+    "id": "starry_night",
+    "name": {
+      "en": "Starry Memories",
+      "ja": "星降る思い出",
+      "my": "ကြယ်စုံည"
+    },
+    "description": {
+      "en": "A Van Gogh-inspired deep midnight-blue and antique-gold invitation, romantic and cinematic.",
+      "ja": "ゴッホの星月夜に着想を得た、深いミッドナイトブルーとアンティークゴールドのロマンティックなデザイン。",
+      "my": "Van Gogh ၏ Starry Night မှ စိတ်ကူးယူထားသော midnight blue နှင့် antique gold ဒီဇိုင်း။"
+    },
+    "previewImage": "./photos/khant_aye/page-bg-terrace.jpg",
+    "seedFile": "templates/starry_night.json"
   }
 ]
