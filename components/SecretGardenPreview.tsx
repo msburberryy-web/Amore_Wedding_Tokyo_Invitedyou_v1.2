@@ -16,7 +16,6 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
   const [paletteKey, setPaletteKey] = useState<PaletteKey>('sage');
   const [opened, setOpened] = useState(false);
   const [envelopeOpening, setEnvelopeOpening] = useState(false);
-  const [showRsvp, setShowRsvp] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const palette = PALETTES[paletteKey];
@@ -60,7 +59,7 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
     }, { threshold: 0.12 });
     nodes.forEach(node => observer.observe(node));
     return () => observer.disconnect();
-  }, [opened, showRsvp]);
+  }, [opened]);
 
   const date = new Date(data.date);
   const formattedDate = isNaN(date.getTime()) ? 'OCT 16, 2026' : date.toLocaleDateString(lang === 'ja' ? 'ja-JP' : lang === 'my' ? 'en-GB' : 'en-US', { year:'numeric', month:'short', day:'2-digit' }).toUpperCase();
@@ -70,8 +69,8 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
   const gallery = data.gallery?.length ? data.gallery : [storyImage, hero, venueImage];
   const jump = (id: string) => { document.getElementById(id)?.scrollIntoView({behavior:'smooth'}); setMenuOpen(false); };
   const names = <>{data.groomName.en}<span className="block italic font-light my-1">&</span>{data.brideName.en}</>;
-
-  if (showRsvp) return <RsvpForm language={lang} googleScriptUrl="" faq={data.faq} weddingData={data} onBack={() => setShowRsvp(false)} />;
+  const mapEmbedUrl = data.location.mapUrl || "https://www.google.com/maps?q=AMANDAN+HILLS,+Atsugi,+Kanagawa,+Japan&output=embed";
+  const mapOpenUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(data.location.address.en || data.location.name.en);
 
   return (
     <div className="min-h-screen overflow-x-hidden" style={{ background: palette.paper, color: palette.ink, fontFamily: '"Cormorant Garamond", Georgia, serif' }}>
@@ -90,7 +89,7 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
           <LanguageSwitch current={lang} onChange={setLang} />
           <button aria-label="Menu" onClick={() => setMenuOpen(!menuOpen)} className="p-1">{menuOpen ? <X size={17}/> : <Menu size={17}/>}</button>
         </div>
-        {menuOpen && <div className="fixed top-16 right-4 z-40 sg-card p-5 flex flex-col gap-3 text-sm">{[['Our Story','story'],['Event Schedule','schedule'],['The Venue','venue'],['Gallery','gallery'],['RSVP','rsvp']].map(([label,id])=><button key={id} onClick={()=>id==='rsvp'?setShowRsvp(true):jump(id)} className="text-left">{label}</button>)}</div>}
+        {menuOpen && <div className="fixed top-16 right-4 z-40 sg-card p-5 flex flex-col gap-3 text-sm">{[['Our Story','story'],['Event Schedule','schedule'],['The Venue','venue'],['Gallery','gallery'],['RSVP','rsvp']].map(([label,id])=><button key={id} onClick={()=>jump(id)} className="text-left">{label}</button>)}</div>}
 
         {!opened && <div className="fixed inset-0 z-50 flex items-center justify-center p-5 sm:p-8" style={{background:palette.paper}}>
           <div className="absolute inset-0 sg-botanical opacity-80"/>
@@ -149,14 +148,15 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
               {(data.schedule || []).map((item,i)=><div key={i} className="relative grid grid-cols-[44px_74px_1fr] md:grid-cols-[44px_100px_1fr] items-center gap-3 py-4">
                 <span className="relative z-10 w-11 h-11 rounded-full flex items-center justify-center bg-white border" style={{borderColor:palette.line,color:palette.primary}}>{i===0?<Heart size={17}/>:i===1?<Leaf size={17}/>:<CalendarDays size={17}/>}</span>
                 <span className="text-lg">{item.time}</span><span className="text-base">{item.title[lang]}</span>
-              </div>
+              </div>)}
+            </div>
           </section>
 
-          <section id="venue" className="grid md:grid-cols-2 sg-card overflow-hidden">
+          <section id="venue" className="grid md:grid-cols-2 sg-card sg-animate overflow-hidden">
             <div className="p-8 md:p-14 text-center flex flex-col justify-center order-2 md:order-1">
               <p className="sg-kicker mb-4">Where we gather</p><h2 className="sg-heading mb-5">{t.venue}</h2>
               <p className="text-2xl">{data.location.name[lang]}</p><p className="text-sm mt-2 leading-relaxed">{data.location.address[lang]}</p>
-              <a className="sg-button mt-7 self-center" href={data.location.mapUrl || 'https://maps.google.com/?q='+encodeURIComponent(data.location.address.en)} target="_blank" rel="noreferrer">{t.viewMap} ↗</a>
+              <a className="sg-button mt-7 self-center" href={mapOpenUrl} target="_blank" rel="noreferrer">{t.viewMap} ↗</a>
             </div>
             <div className="min-h-[260px] md:min-h-[420px] order-1 md:order-2"><img src={venueImage} onError={e=>{(e.currentTarget as HTMLImageElement).src='https://images.pexels.com/photos/931177/pexels-photo-931177.jpeg?auto=compress&cs=tinysrgb&w=1200';}} className="sg-photo" alt="Wedding venue"/></div>
           </section>
@@ -171,10 +171,14 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
             </div>
           </section>
 
-          <section id="rsvp" className="sg-card sg-botanical sg-animate p-10 md:p-20 text-center">
-            <p className="sg-kicker mb-4">Kindly reply</p><h2 className="sg-heading mb-7">{t.rsvp}</h2>
-            <p className="max-w-md mx-auto mb-8 text-lg">{t.reply}</p>
-            <button className="sg-button" style={{background:palette.primary,color:'#fff'}} onClick={()=>setShowRsvp(true)}>{t.rsvp} →</button>
+          <section id="rsvp" className="sg-card sg-botanical sg-animate overflow-hidden">
+            <div className="p-8 md:p-14 text-center">
+              <p className="sg-kicker mb-4">Kindly reply</p><h2 className="sg-heading mb-5">{t.rsvp}</h2>
+              <p className="max-w-md mx-auto text-lg">{t.reply}</p>
+            </div>
+            <div className="bg-white/70 border-t" style={{borderColor:palette.line}}>
+              <RsvpForm language={lang} googleScriptUrl="" faq={data.faq} weddingData={data} onBack={() => jump('welcome')} />
+            </div>
           </section>
 
           <footer className="text-center py-16">
@@ -185,7 +189,7 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
         </main>
 
         <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 rounded-full bg-white/90 shadow-lg border px-2 py-2 flex items-center gap-1" style={{borderColor:palette.line}}>
-          {[['Envelope', 'welcome',<Heart size={15}/>],['Story','story',<Leaf size={15}/>],['Event','schedule',<Clock3 size={15}/>],['Venue','venue',<MapPin size={15}/>],['Gallery','gallery',<Camera size={15}/>],['RSVP','rsvp',<CalendarDays size={15}/>]].map(([label,id,icon])=><button key={String(id)} onClick={()=>id==='rsvp'?setShowRsvp(true):jump(String(id))} className="flex flex-col items-center justify-center px-2 sm:px-3 text-[9px] gap-1" style={{color:palette.ink}}>{icon}<span>{label}</span></button>)}
+          {[['Envelope', 'welcome',<Heart size={15}/>],['Story','story',<Leaf size={15}/>],['Event','schedule',<Clock3 size={15}/>],['Venue','venue',<MapPin size={15}/>],['Gallery','gallery',<Camera size={15}/>],['RSVP','rsvp',<CalendarDays size={15}/>]].map(([label,id,icon])=><button key={String(id)} onClick={()=>jump(String(id))} className="flex flex-col items-center justify-center px-2 sm:px-3 text-[9px] gap-1" style={{color:palette.ink}}>{icon}<span>{label}</span></button>)}
         </div>
 
         {lightboxIndex !== null && <div className="fixed inset-0 z-[80] bg-[#17180f]/95 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Photo gallery" onClick={()=>setLightboxIndex(null)}>
