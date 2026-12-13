@@ -950,12 +950,6 @@ const App: React.FC = () => {
                          <iframe ref={mapFrameRef} src={data.location.mapUrl} width="100%" height="100%" style={{ border: 0 }} allowFullScreen loading="lazy" />
                     </div>
 
-                    {/* Diagnostic: log the iframe DOM src after mapUrl changes (helps confirm deployed DOM matches merged data) */}
-                    <script dangerouslySetInnerHTML={{ __html: `
-                      (function(){
-                        try { console.debug('DOM iframe src (immediate):', document.querySelector('iframe[loading="lazy"]').getAttribute('src')); } catch(e){}
-                      })();
-                    ` }} />
                     <div className="flex flex-col md:flex-row justify-center gap-4">
                         <a href={googleUrl} target="_blank" rel="noopener noreferrer" className="px-8 py-3 bg-white border border-gray-300 text-gray-600 text-xs font-bold uppercase tracking-widest hover:bg-wedding-text hover:text-white hover:border-wedding-text transition-colors shadow-sm">{t.googleCal}</a>
                         <button onClick={downloadIcs} className="px-8 py-3 bg-white border border-gray-300 text-gray-600 text-xs font-bold uppercase tracking-widest hover:bg-wedding-text hover:text-white hover:border-wedding-text transition-colors shadow-sm">{t.appleCal}</button>
