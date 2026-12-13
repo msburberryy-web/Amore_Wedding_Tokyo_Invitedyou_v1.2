@@ -1,5 +1,21 @@
 [
   {
+    "id": "garden_edit",
+    "name": {
+      "en": "The Garden Edit",
+      "ja": "ガーデン・エディット",
+      "my": "The Garden Edit"
+    },
+    "description": {
+      "en": "A romantic garden-inspired invitation in warm ivory, muted sage and soft blush.",
+      "ja": "温かみのあるアイボリー、セージグリーン、柔らかなブラッシュカラーのロマンティックな招待状。",
+      "my": "Warm ivory၊ muted sage နှင့် soft blush တို့ဖြင့် ဖန်တီးထားသော romantic garden ဒီဇိုင်း။"
+    },
+    "previewImage": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=88&w=1600",
+    "seedFile": "templates/garden_edit.json",
+    "isDefault": true
+  },
+  {
     "id": "modern_noir",
     "name": {
       "en": "Modern Noir",
@@ -13,21 +29,6 @@
     },
     "previewImage": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=88&w=1600",
     "seedFile": "templates/modern_noir.json"
-  },
-  {
-    "id": "garden_edit",
-    "name": {
-      "en": "The Garden Edit",
-      "ja": "ガーデン・エディット",
-      "my": "The Garden Edit"
-    },
-    "description": {
-      "en": "A romantic garden-inspired invitation in warm ivory, muted sage and soft blush.",
-      "ja": "温かみのあるアイボリー、セージグリーン、柔らかなブラッシュカラーのロマンティックな招待状。",
-      "my": "Warm ivory၊ muted sage နှင့် soft blush တို့ဖြင့် ဖန်တီးထားသော romantic garden ဒီဇိုင်း။"
-    },
-    "previewImage": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=88&w=1600",
-    "seedFile": "templates/garden_edit.json"
   },
   {
     "id": "coastal_pearl",
