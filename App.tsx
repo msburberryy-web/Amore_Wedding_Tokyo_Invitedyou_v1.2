@@ -17,6 +17,7 @@ const showAdminPanel = import.meta.env.VITE_ENABLE_ADMIN === 'true' || import.me
 const PhotoUpload = React.lazy(() => import('./components/PhotoUpload'));
 const Catalog = React.lazy(() => import('./components/Catalog'));
 const CustomizeForm = React.lazy(() => import('./components/CustomizeForm'));
+const SecretGardenPreview = React.lazy(() => import('./components/SecretGardenPreview'));
 
 // Detect upload mode before rendering the main app
 const _urlParams = new URLSearchParams(window.location.search);
@@ -156,6 +157,14 @@ const App: React.FC = () => {
     return (
       <Suspense fallback={<div className="min-h-screen bg-[#F5F0E6]" />}>
         <Catalog lang={lang} setLang={setLang} />
+      </Suspense>
+    );
+  }
+
+  if (_isPreviewMode && _previewTemplate === 'secret_garden') {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-[#F7F1E5]" />}>
+        <SecretGardenPreview lang={lang} setLang={setLang} />
       </Suspense>
     );
   }
