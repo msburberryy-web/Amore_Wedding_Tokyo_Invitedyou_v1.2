@@ -159,6 +159,12 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
               <a className="sg-button mt-7 self-center" href={mapOpenUrl} target="_blank" rel="noreferrer">{t.viewMap} ↗</a>
             </div>
             <div className="min-h-[260px] md:min-h-[420px] order-1 md:order-2"><img src={venueImage} onError={e=>{(e.currentTarget as HTMLImageElement).src='https://images.pexels.com/photos/931177/pexels-photo-931177.jpeg?auto=compress&cs=tinysrgb&w=1200';}} className="sg-photo" alt="Wedding venue"/></div>
+            <div className="order-3 md:col-span-2 border-t" style={{borderColor:palette.line}}>
+              <div className="px-6 pt-7 pb-4 text-center"><p className="sg-kicker">Find your way</p><p className="text-sm mt-2 opacity-70">{data.location.address[lang]}</p></div>
+              <div className="h-[280px] md:h-[380px] w-full bg-[#e7e1d3]">
+                <iframe title="Wedding venue map" src={mapEmbedUrl} width="100%" height="100%" style={{border:0}} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+              </div>
+            </div>
           </section>
 
           <section id="gallery" className="sg-card sg-animate p-7 md:p-12">
