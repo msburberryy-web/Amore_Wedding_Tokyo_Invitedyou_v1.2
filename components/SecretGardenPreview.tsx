@@ -132,7 +132,7 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
           </section>
 
           <section id="story" className="grid md:grid-cols-2 sg-card sg-animate overflow-hidden">
-            <div className="min-h-[300px] md:min-h-[520px]"><img src={storyImage} onError={e=>{(e.currentTarget as HTMLImageElement).src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1200';}} className="sg-photo" alt="Couple in a garden"/></div>
+            <div className="min-h-[300px] md:min-h-[520px]"><img src={storyImage} onError={e=>{(e.currentTarget as HTMLImageElement).src='https://images.pexels.com/photos/931177/pexels-photo-931177.jpeg?auto=compress&cs=tinysrgb&w=1200';}} className="sg-photo" alt="Couple in a garden"/></div>
             <div className="sg-botanical p-8 md:p-16 flex flex-col justify-center text-center">
               <p className="sg-kicker mb-5">A story in bloom</p><h2 className="sg-heading mb-7">{t.story}</h2>
               <p className="text-lg leading-relaxed max-w-sm mx-auto">{t.storyCopy}</p>
@@ -147,8 +147,7 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
               {(data.schedule || []).map((item,i)=><div key={i} className="relative grid grid-cols-[44px_74px_1fr] md:grid-cols-[44px_100px_1fr] items-center gap-3 py-4">
                 <span className="relative z-10 w-11 h-11 rounded-full flex items-center justify-center bg-white border" style={{borderColor:palette.line,color:palette.primary}}>{i===0?<Heart size={17}/>:i===1?<Leaf size={17}/>:<CalendarDays size={17}/>}</span>
                 <span className="text-lg">{item.time}</span><span className="text-base">{item.title[lang]}</span>
-              </div>)}
-            </div>
+              </div>
           </section>
 
           <section id="venue" className="grid md:grid-cols-2 sg-card overflow-hidden">
