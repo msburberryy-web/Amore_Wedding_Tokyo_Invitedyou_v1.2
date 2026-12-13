@@ -63,8 +63,8 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
   const date = new Date(data.date);
   const formattedDate = isNaN(date.getTime()) ? 'OCT 16, 2026' : date.toLocaleDateString(lang === 'ja' ? 'ja-JP' : lang === 'my' ? 'en-GB' : 'en-US', { year:'numeric', month:'short', day:'2-digit' }).toUpperCase();
   const hero = data.images.hero || 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=90&w=1800';
-  const storyImage = 'https://images.unsplash.com/photo-1522673607200-1645062cd495?auto=format&fit=crop&q=88&w=1100';
-  const venueImage = 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=88&w=1100';
+  const storyImage = data.gallery?.[0] || 'https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=1200';
+  const venueImage = data.gallery?.[1] || 'https://images.pexels.com/photos/169190/pexels-photo-169190.jpeg?auto=compress&cs=tinysrgb&w=1200';
   const gallery = data.gallery?.length ? data.gallery : [storyImage, hero, venueImage];
   const jump = (id: string) => { document.getElementById(id)?.scrollIntoView({behavior:'smooth'}); setMenuOpen(false); };
   const names = <>{data.groomName.en}<span className="block italic font-light my-1">&</span>{data.brideName.en}</>;
@@ -95,7 +95,7 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
           <div className="relative w-full max-w-sm text-center sg-reveal">
             <p className="sg-kicker mb-5">A little something for you</p>
             <button type="button" aria-label={t.open} onClick={()=>setOpened(true)} className="sg-envelope w-full aspect-[1.48] overflow-hidden">
-              <div className="absolute inset-0 opacity-35" style={{backgroundImage:"url(https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80)",backgroundSize:"cover",backgroundPosition:"center"}}/>
+              <div className="absolute inset-0 opacity-35" style={{backgroundImage:"radial-gradient(ellipse at 20% 20%,rgba(131,143,91,.28),transparent 45%),radial-gradient(ellipse at 80% 70%,rgba(202,170,135,.28),transparent 45%)"}}/>
               <div className="absolute inset-0 z-[4] flex flex-col items-center justify-center pt-3">
                 <span className="sg-kicker text-[#746746]">With love</span><span className="mt-2 text-4xl italic text-[#4b4938]">N <span className="text-2xl">&</span> H</span>
                 <span className="mt-4 rounded-full w-12 h-12 flex items-center justify-center text-white text-xs shadow-lg border border-[#d8c49b]" style={{background:palette.primary}}>N&H</span>
@@ -109,7 +109,7 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
 
         <header className="relative min-h-[92svh] md:min-h-[900px] flex items-center justify-center px-4 py-16">
           <div className="absolute inset-0">
-            <img src={hero} onError={e=>{(e.currentTarget as HTMLImageElement).src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1200';}} className="sg-photo" alt="Garden wedding arch"/>
+            <img src={hero} onError={e=>{(e.currentTarget as HTMLImageElement).src='https://images.pexels.com/photos/931177/pexels-photo-931177.jpeg?auto=compress&cs=tinysrgb&w=1200';}} className="sg-photo" alt="Garden wedding arch"/>
             <div className="absolute inset-0" style={{background:'linear-gradient(180deg,rgba(248,242,229,.14),rgba(248,242,229,.12) 50%,rgba(248,242,229,.6))'}}/>
           </div>
           <div className="relative text-center w-full max-w-xl px-5 py-14 md:py-20" style={{background:'rgba(250,247,238,.72)',backdropFilter:'blur(2px)',border:'1px solid rgba(255,255,255,.65)'}}>
