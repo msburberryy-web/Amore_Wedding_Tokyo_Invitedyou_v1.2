@@ -156,14 +156,14 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
               <p className="text-2xl">{data.location.name[lang]}</p><p className="text-sm mt-2 leading-relaxed">{data.location.address[lang]}</p>
               <a className="sg-button mt-7 self-center" href={data.location.mapUrl || 'https://maps.google.com/?q='+encodeURIComponent(data.location.address.en)} target="_blank" rel="noreferrer">{t.viewMap} ↗</a>
             </div>
-            <div className="min-h-[260px] md:min-h-[420px] order-1 md:order-2"><img src={venueImage} onError={e=>{(e.currentTarget as HTMLImageElement).src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1200';}} className="sg-photo" alt="Wedding venue"/></div>
+            <div className="min-h-[260px] md:min-h-[420px] order-1 md:order-2"><img src={venueImage} onError={e=>{(e.currentTarget as HTMLImageElement).src='https://images.pexels.com/photos/931177/pexels-photo-931177.jpeg?auto=compress&cs=tinysrgb&w=1200';}} className="sg-photo" alt="Wedding venue"/></div>
           </section>
 
           <section id="gallery" className="sg-card sg-animate p-7 md:p-12">
             <div className="text-center mb-8"><p className="sg-kicker mb-3">Little moments, forever</p><h2 className="sg-heading">{t.gallery}</h2></div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 items-center">
               {gallery.map((src,i)=><button type="button" key={src+i} onClick={()=>setLightboxIndex(i)} className={`sg-photo-frame group relative text-left ${i===0?'row-span-2 h-[300px] md:h-[390px]':'h-[145px] md:h-[188px]'}`} aria-label={`Open gallery photo ${i+1}`}>
-                <img src={src} onError={e=>{(e.currentTarget as HTMLImageElement).src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1200';}} className="sg-photo" alt={`Wedding gallery photo ${i+1}`}/>
+                <img src={src} onError={e=>{(e.currentTarget as HTMLImageElement).src='https://images.pexels.com/photos/931177/pexels-photo-931177.jpeg?auto=compress&cs=tinysrgb&w=1200';}} className="sg-photo" alt={`Wedding gallery photo ${i+1}`}/>
                 <span className="absolute bottom-2 right-2 rounded-full bg-white/85 p-2 opacity-0 group-hover:opacity-100 transition-opacity"><Camera size={15}/></span>
               </button>)}
             </div>
@@ -189,7 +189,7 @@ const SecretGardenPreview: React.FC<{lang: Language; setLang: (l: Language) => v
         {lightboxIndex !== null && <div className="fixed inset-0 z-[80] bg-[#17180f]/95 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Photo gallery" onClick={()=>setLightboxIndex(null)}>
           <button type="button" aria-label="Close gallery" className="absolute top-5 right-5 text-white p-3" onClick={()=>setLightboxIndex(null)}><X size={25}/></button>
           <button type="button" aria-label="Previous photo" className="absolute left-2 sm:left-6 text-white p-3" onClick={e=>{e.stopPropagation();setLightboxIndex(i=>(i===null?0:(i-1+gallery.length)%gallery.length));}}><ChevronDown className="rotate-90" size={30}/></button>
-          <img src={gallery[lightboxIndex]} onError={e=>{(e.currentTarget as HTMLImageElement).src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1200';}} alt={`Gallery photo ${lightboxIndex+1}`} className="max-h-[82vh] max-w-[88vw] object-contain shadow-2xl" onClick={e=>e.stopPropagation()}/>
+          <img src={gallery[lightboxIndex]} onError={e=>{(e.currentTarget as HTMLImageElement).src='https://images.pexels.com/photos/931177/pexels-photo-931177.jpeg?auto=compress&cs=tinysrgb&w=1200';}} alt={`Gallery photo ${lightboxIndex+1}`} className="max-h-[82vh] max-w-[88vw] object-contain shadow-2xl" onClick={e=>e.stopPropagation()}/>
           <button type="button" aria-label="Next photo" className="absolute right-2 sm:right-6 text-white p-3" onClick={e=>{e.stopPropagation();setLightboxIndex(i=>(i===null?0:(i+1)%gallery.length));}}><ChevronDown className="-rotate-90" size={30}/></button>
           <p className="absolute bottom-5 text-white/80 text-xs tracking-widest">{lightboxIndex+1} / {gallery.length}</p>
         </div>}
