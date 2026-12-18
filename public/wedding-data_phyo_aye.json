@@ -150,12 +150,8 @@
   ],
   "showGallery": true,
   "gallery": [
-    "./photos/phyo_aye/gallery1.jpg",
-    "./photos/phyo_aye/gallery2.jpg",
-    "./photos/phyo_aye/gallery3.jpg",
-    "./photos/phyo_aye/gallery4.jpg",
-    "./photos/phyo_aye/gallery5.jpg",
-    "./photos/phyo_aye/gallery6.jpg"
+    "./photos/[event-folder]/gallery1.jpg",
+    "./photos/[event-folder]/gallery2.jpg"
   ],
   "musicUrl": "",
   "images": {
