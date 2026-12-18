@@ -1,0 +1,180 @@
+{
+  "groomName": {
+    "en": "PHYO WAI LIN",
+    "ja": "ピョー ウェイ リン",
+    "my": "ဖြိုးဝေလင်း"
+  },
+  "brideName": {
+    "en": "AYE MYAT KHINE",
+    "ja": "エー ミャッ カイン",
+    "my": "အေးမြတ်ခိုင်"
+  },
+  "date": "2027-02-20T15:00:00+09:00",
+  "showCountdown": true,
+  "start_time": "15:00",
+  "end_time": "",
+  "rsvpDeadline": "2027-01-10",
+  "location": {
+    "name": {
+      "en": "Ebisu East Gallery",
+      "ja": "恵比寿 East Gallery",
+      "my": "Ebisu East Gallery"
+    },
+    "address": {
+      "en": "〒150-0011 東京都渋谷区東３丁目２４−7 渋谷イースト ギャラリ",
+      "ja": "〒150-0011 東京都渋谷区東３丁目２４−7 渋谷イースト ギャラリ",
+      "my": "〒150-0011 東京都渋谷区東３丁目２４−7 渋谷イースト ギャラリ"
+    },
+    "mapUrl": "https://maps.google.com/maps?q=Ebisu%20East%20Gallery%20%E3%80%92150-0011%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%9D%B1%EF%BC%93%E4%B8%81%E7%9B%AE24%E2%88%927&z=17&output=embed"
+  },
+  "message": {
+    "en": "We invite you to join us as we celebrate the beginning of our life together.",
+    "ja": "このたび 私たちは結婚することになりました。皆様とご一緒に新しい人生の始まりをお祝いできましたら幸いです。",
+    "my": "ကျွန်ုပ်တို့၏ မင်္ဂလာပွဲသို့ ကြွရောက်ချီးမြှင့်ပါရန် လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်။"
+  },
+  "googleFormUrl": "",
+  "googleScriptUrl": "",
+  "showSchedule": true,
+  "schedule": [
+    {
+      "time": "15:00",
+      "title": {
+        "en": "Reception",
+        "ja": "受付開始",
+        "my": "ဧည့်ခံခြင်း"
+      },
+      "icon": "reception"
+    },
+    {
+      "time": "15:30",
+      "title": {
+        "en": "Banquet Begins",
+        "ja": "開宴",
+        "my": "မင်္ဂလာဧည့်ခံပွဲ စတင်ခြင်း"
+      },
+      "icon": "party"
+    }
+  ],
+  "faq": [
+    {
+      "question": {
+        "en": "Can I bring a +1?",
+        "ja": "同伴者を連れて行ってもいいですか？",
+        "my": "ဧည့်သည်အပို ခေါ်လာလို့ရပါသလား?"
+      },
+      "answer": {
+        "en": "We kindly ask that only those who received this invitation attend. If you are bringing a plus one, please register them in the RSVP form so we can arrange for you to be seated together.",
+        "ja": "お席の都合上、ご招待申し上げた方のみのご出席をお願いしております。お連れ様がいらっしゃる場合は、お席を隣同士でご用意いたしますので、RSVPフォームにてお知らせください。",
+        "my": "နေရာထိုင်ခင်း အခက်အခဲရှိပါသဖြင့် ဖိတ်ကြားထားသူများသာ တက်ရောက်ပေးပါရန် မေတ္တာရပ်ခံပါသည်။ အဖော်ခေါ်လာမည်ဆိုပါက နေရာအတူတကွစီစဉ်နိုင်ရန် RSVP တွင် ဖြည့်စွက်ပေးပါ။"
+      },
+      "icon": "users"
+    },
+    {
+      "question": {
+        "en": "What should I wear?",
+        "ja": "服装の指定はありますか？",
+        "my": "ဘာဝတ်ဆင်ရမလဲ?"
+      },
+      "answer": {
+        "en": "Formal attire is requested.",
+        "ja": "フォーマルな服装でお越しください。",
+        "my": "Formal ဝတ်စုံ ဝတ်ဆင်ပေးပါရန် မေတ္တာရပ်ခံပါသည်။"
+      },
+      "icon": "shirt"
+    },
+    {
+      "question": {
+        "en": "What time should I arrive?",
+        "ja": "何時に到着すればいいですか？",
+        "my": "ဘယ်အချိန်အရောက်လာရမလဲ?"
+      },
+      "answer": {
+        "en": "Reception begins at 15:00. Please arrive 20 minutes early.",
+        "ja": "受付は15:00に開始いたします。20分前を目安にお越しください。",
+        "my": "ဧည့်ခံခြင်းကို 15:00 တွင် စတင်ပါမည်။ မိနစ် ၂၀ ခန့် ကြိုတင်ရောက်ရှိပေးပါ။"
+      },
+      "icon": "clock"
+    },
+    {
+      "question": {
+        "en": "Is parking available?",
+        "ja": "駐車場はありますか？",
+        "my": "ကားပါကင်ရှိပါသလား?"
+      },
+      "answer": {
+        "en": "Please use nearby public parking and check availability in advance.",
+        "ja": "近隣の有料駐車場をご利用ください。事前に空き状況をご確認ください。",
+        "my": "အနီးအနားရှိ အခပေးကားပါကင်များကို အသုံးပြုပါရန်နှင့် ကြိုတင်စစ်ဆေးပေးပါရန် မေတ္တာရပ်ခံပါသည်။"
+      },
+      "icon": "map"
+    },
+    {
+      "question": {
+        "en": "I have a dietary restriction.",
+        "ja": "アレルギーがあります。",
+        "my": "မတည့်သည့် အစားအသောက်များ ရှိပါက?"
+      },
+      "answer": {
+        "en": "Please let us know when you RSVP so we can accommodate your needs.",
+        "ja": "お食事のアレルギーや制限がございましたら、RSVPフォームにてお知らせください。",
+        "my": "အစားအသောက်နှင့် ပတ်သက်၍ ဓာတ်မတည့်မှု သို့မဟုတ် ကန့်သတ်ချက်ရှိပါက RSVP တွင် အသိပေးပါ။"
+      },
+      "icon": "utensils"
+    },
+    {
+      "question": {
+        "en": "What is the deadline to RSVP?",
+        "ja": "返信期限はいつですか？",
+        "my": "ဘယ်တော့နောက်ဆုံး အကြောင်းပြန်ရမလဲ?"
+      },
+      "answer": {
+        "en": "Please RSVP by {{deadline}}.",
+        "ja": "{{deadline}}までにご返信をお願いいたします。",
+        "my": "{{deadline}} နောက်ဆုံးထား၍ အကြောင်းပြန်ပေးပါ။"
+      },
+      "icon": "calendar"
+    },
+    {
+      "question": {
+        "en": "Note for guests with children",
+        "ja": "お子様連れでご参列の皆様へ",
+        "my": "ကလေးငယ်များဖြင့် တက်ရောက်မည့် ဧည့်သည်များအတွက် မှတ်ချက်"
+      },
+      "answer": {
+        "en": "We would love for your little ones to join us! To help us coordinate seating and special meal requirements, please kindly include the number of children, their ages, and any food allergies or dietary restrictions in the RSVP form.",
+        "ja": "お子様と一緒にご参列いただけることを楽しみにしております。お席やお食事の準備のため、RSVPフォームにてお子様の人数・年齢・食物アレルギーの有無をご記入ください。",
+        "my": "ကလေးငယ်များနှင့်အတူ တက်ရောက်နိုင်ပါသည်။ နေရာထိုင်ခင်းနှင့် အစားအသောက်များ စီစဉ်နိုင်ရန် RSVP တွင် ကလေးဦးရေ၊ အသက်အရွယ်နှင့် အစားအသောက် ဓာတ်မတည့်မှု ရှိ/မရှိကို ဖြည့်စွက်ပေးပါ။"
+      },
+      "icon": "baby"
+    }
+  ],
+  "showGallery": true,
+  "gallery": [
+    "./photos/phyo_aye/gallery1.jpg",
+    "./photos/phyo_aye/gallery2.jpg",
+    "./photos/phyo_aye/gallery3.jpg",
+    "./photos/phyo_aye/gallery4.jpg",
+    "./photos/phyo_aye/gallery5.jpg",
+    "./photos/phyo_aye/gallery6.jpg"
+  ],
+  "musicUrl": "",
+  "images": {
+    "hero": "./photos/phyo_aye/cover.jpg",
+    "groom": "./photos/phyo_aye/groom.jpg",
+    "bride": "./photos/phyo_aye/bride.jpg"
+  },
+  "theme": {
+    "primary": "#C5A059",
+    "text": "#4A4A4A",
+    "backgroundTint": "#F5F0E6"
+  },
+  "fonts": {
+    "en": "\"Cormorant Garamond\"",
+    "ja": "\"Shippori Mincho\"",
+    "my": "\"Padauk\""
+  },
+  "visuals": {
+    "enableAnimations": true,
+    "enableEnvelope": true
+  }
+}
