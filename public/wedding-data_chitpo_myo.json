@@ -150,17 +150,17 @@
   ],
   "showGallery": true,
   "gallery": [
-    "./photos/chitpo_myo/gallery1.jpg",
-    "./photos/chitpo_myo/gallery2.jpg",
-    "./photos/chitpo_myo/gallery3.jpg",
-    "./photos/chitpo_myo/gallery4.jpg",
-    "./photos/chitpo_myo/gallery5.jpg"
+    "https://drive.google.com/thumbnail?id=1-_Q6WQJI-Ajug1rjMBxIcW1ULQycXgLG&sz=w1920",
+    "https://drive.google.com/thumbnail?id=1PgNALbXc4qAOvj0SO6amRVesM1QJ3nNc&sz=w1920",
+    "https://drive.google.com/thumbnail?id=1Jx0cyHIp4vpX3eeusINq6nQYVriY8Dag&sz=w1920",
+    "https://drive.google.com/thumbnail?id=1U5KseAJ8GVMfoQNgh6JmTduGYkEhyzCg&sz=w1920",
+    "https://drive.google.com/thumbnail?id=14_jOX0ITrKgh6p5aCgptXdjjHZLoCASq&sz=w1920"
   ],
   "musicUrl": "",
   "images": {
-    "hero": "./photos/chitpo_myo/cover.jpg",
-    "groom": "./photos/chitpo_myo/groom.jpg",
-    "bride": "./photos/chitpo_myo/bride.jpg"
+    "hero": "https://drive.google.com/thumbnail?id=1XOuVBIxIko0X7gBHk5szZVRYVTN2Ubs0&sz=w1920",
+    "groom": "https://drive.google.com/thumbnail?id=1s2MJA3PwkswMfYU3MoJpWfxxCpc1Dryw&sz=w1920",
+    "bride": "https://drive.google.com/thumbnail?id=1rNilVZHA_ESqYPDrb7TuC8WJlzYjOOJL&sz=w1920"
   },
   "theme": {
     "primary": "#C5A059",
